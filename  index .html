@@ -1,0 +1,2396 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040c1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ATOMERS">
+<title>Atomers Attendance — El Dabaa Nuclear School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #040c1f;
+  --bg2: #2f3746;
+  --blue: #1e5bff;
+  --gold: #f5b82e;
+  --gold-soft: #ffd978;
+  --red: #e63946;
+  --green: #25d366;
+  --orange-yellow: #ff9f1c;
+  --silver: #b9c6dd;
+  --card: rgba(255,255,255,.06);
+  --border: rgba(185,198,221,.28);
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --glass: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.03));
+  --glass-b: rgba(160,190,255,.24);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  padding: 18px;
+  background:
+    radial-gradient(1200px 700px at 8% -10%, rgba(30,91,255,.34), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, rgba(139,92,246,.24), transparent 55%),
+    linear-gradient(170deg, #0a1230, #030816 70%) fixed;
+  overflow-x: hidden;
+}
+
+#bg3d {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  z-index: 0; pointer-events: none; opacity: .88;
+}
+header, main, footer { position: relative; z-index: 1; }
+
+a { color: var(--gold); text-decoration: none; }
+h4 { color: gray; }
+
+header, .panel {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 20px 50px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+header {
+  max-width: 1020px;
+  margin: 0 auto 20px;
+  border-radius: 24px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.header-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 16px rgba(30,91,255,.55);
+  background: rgba(4,12,31,.7);
+  flex-shrink: 0;
+  animation: logoGlow 3.5s ease-in-out infinite;
+}
+@keyframes logoGlow {
+  0%,100% { box-shadow: 0 0 14px rgba(30,91,255,.55); }
+  50%     { box-shadow: 0 0 26px rgba(34,211,238,.65); }
+}
+
+.header-titles { text-align: center; }
+.brand {
+  font-size: 28px; font-weight: 900; letter-spacing: 2px;
+  background: linear-gradient(90deg, #ffd978, #ffffff, #22d3ee, #ffd978);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: brandShine 6s linear infinite;
+}
+.brand span { color: transparent; }
+@keyframes brandShine { to { background-position: 300% 0; } }
+.sub { font-size: 12px; letter-spacing: 2px; color: var(--gold-soft); margin-top: 6px; font-weight: bold; }
+
+.atom3d { width: 70px; height: 70px; position: relative; perspective: 420px; flex-shrink: 0; }
+.atom3d .core { position: absolute; inset: 0; transform-style: preserve-3d; animation: atomSpin 10s linear infinite; }
+.atom3d .nuc {
+  position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; margin: -7.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--gold) 45%, #b36b00);
+  box-shadow: 0 0 20px var(--gold);
+}
+.atom3d .ring {
+  position: absolute; inset: 3px; border-radius: 50%;
+  border: 1.5px solid rgba(122,168,255,.75);
+  transform-style: preserve-3d;
+  transform: var(--b) rotateZ(0deg);
+  animation: ringSpin 2.6s linear infinite;
+}
+.atom3d .ring::after {
+  content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+  border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
+}
+.atom3d .r1 { --b: rotateX(72deg); }
+.atom3d .r2 { --b: rotateY(72deg) rotateX(18deg); animation-duration: 3.4s; }
+.atom3d .r3 { --b: rotateX(-58deg) rotateY(52deg); animation-duration: 4.3s; }
+@keyframes ringSpin { to { transform: var(--b) rotateZ(360deg); } }
+@keyframes atomSpin { to { transform: rotateY(360deg); } }
+
+main { max-width: 1020px; margin: 0 auto; }
+
+.panel {
+  border-radius: 24px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: 24px; margin-bottom: 8px;
+  background: linear-gradient(90deg, var(--gold), #fff 55%, var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+h2 { font-size: 18px; color: var(--gold-soft); margin-top: 22px; margin-bottom: 10px; }
+p { color: var(--silver); line-height: 1.7; font-size: 14px; }
+label { display: block; color: var(--gold-soft); font-size: 13px; margin-top: 8px; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  margin: 7px 0;
+  font-size: 15px;
+  background: rgba(6,16,45,.62);
+  color: #fff;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+input::placeholder, textarea::placeholder { color: rgba(185,198,221,.55); }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245,184,46,.16);
+}
+
+button, .filebtn {
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 13px;
+  padding: 11px 16px;
+  background: linear-gradient(135deg, #2a6bff, #6a3df0);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 14px;
+  transition: transform .16s ease, border-color .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+}
+button:hover, .filebtn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 20px rgba(30,91,255,.35);
+}
+button:active { transform: scale(.97); }
+button.secondary, .filebtn {
+  background: rgba(255,255,255,.08);
+  color: var(--gold-soft);
+  border-color: var(--border);
+}
+button.home-transfer-btn {
+  background: rgba(245, 158, 11, .2);
+  color: #ffd180;
+  border-color: rgba(255, 159, 28, .65);
+}
+button.home-transfer-btn:hover {
+  background: rgba(245, 158, 11, .34);
+  border-color: var(--gold);
+}
+
+button.excel-wa-btn {
+  background: linear-gradient(135deg, rgba(30,91,255,.36), rgba(34,211,238,.24) 55%, rgba(245,184,46,.32));
+  color: var(--gold-soft);
+  border: 1.5px solid var(--gold);
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(30,91,255,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  backdrop-filter: blur(10px);
+}
+button.excel-wa-btn:hover {
+  background: linear-gradient(135deg, rgba(30,91,255,.52), rgba(34,211,238,.36) 55%, rgba(245,184,46,.46));
+  color: #fff;
+  border-color: var(--cyan);
+  box-shadow: 0 10px 28px rgba(34,211,238,.34);
+}
+
+button.escape-audit-btn {
+  background: linear-gradient(135deg, rgba(230,57,70,.32), rgba(139,92,246,.34));
+  color: #ffc2c7;
+  border: 1.5px solid rgba(255,107,120,.75);
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(230,57,70,.24);
+}
+button.escape-audit-btn:hover {
+  background: linear-gradient(135deg, rgba(230,57,70,.5), rgba(139,92,246,.48));
+  color: #fff;
+  border-color: var(--gold);
+}
+
+button.finish-escape-btn {
+  background: linear-gradient(135deg, #dc2626, #f59e0b);
+  color: #fff;
+  border: 1.5px solid #ffd978;
+  font-weight: 900;
+  box-shadow: 0 8px 24px rgba(220,38,38,.42);
+}
+
+button.manual-open-btn {
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 13px;
+  padding: 11px 16px;
+  background: linear-gradient(135deg, #2a6bff, #6a3df0);
+  color: #fff;
+  font-weight: bold;
+}
+button.manual-open-btn.is-open {
+  background: linear-gradient(135deg, #2a6bff, #6a3df0);
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(245,184,46,.32);
+}
+button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+small, .muted { color: var(--silver); font-size: 12px; }
+
+#portalHome {
+  max-width: 780px;
+  margin: 28px auto;
+  text-align: center;
+  padding: 28px 24px;
+}
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+.portal-tile {
+  background: linear-gradient(155deg, rgba(255,255,255,.09), rgba(6,16,45,.75));
+  border: 1.5px solid rgba(160,190,255,.28);
+  border-radius: 22px;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.portal-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--tile-accent, var(--gold)), transparent);
+}
+.portal-tile:hover {
+  transform: translateY(-5px);
+  border-color: var(--tile-accent, var(--gold));
+  box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 24px rgba(245,184,46,.18);
+  background: linear-gradient(155deg, rgba(30,91,255,.22), rgba(6,16,45,.88));
+}
+.portal-icon-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.18);
+  color: var(--tile-accent, var(--gold));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 8px 20px rgba(0,0,0,.28);
+  transition: transform .22s ease;
+}
+.portal-tile:hover .portal-icon-circle { transform: scale(1.07); }
+.portal-tile-title { font-size: 20px; font-weight: 900; color: #fff; }
+.portal-tile-sub { font-size: 12.5px; color: var(--silver); line-height: 1.5; }
+.portal-badge {
+  font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid rgba(245,184,46,.45); background: rgba(245,184,46,.12); color: var(--gold-soft);
+}
+.portal-badge.open-badge {
+  border-color: rgba(37,211,102,.55); background: rgba(37,211,102,.15); color: #8ef5b5;
+}
+
+#login { max-width: 440px; margin: 36px auto; }
+#login button#loginBtn { width: 100%; margin: 12px 0 4px; letter-spacing: 1px; }
+.login-section-header {
+  display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; padding: 12px 14px;
+  border-radius: 16px; background: rgba(30,91,255,.14); border: 1px solid rgba(245,184,46,.38);
+}
+.login-section-icon {
+  width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+  background: rgba(245,184,46,.15); border: 1px solid var(--gold); color: var(--gold); flex-shrink: 0;
+}
+
+#inquiriesSection { max-width: 720px; margin: 28px auto; }
+.inquiries-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+.inquiry-slot-card {
+  background: rgba(6,16,45,.66); border: 1px solid var(--border); border-radius: 18px;
+  padding: 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.inquiry-slot-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inquiry-slot-num {
+  font-size: 12px; font-weight: 800; color: var(--gold-soft); background: rgba(245,184,46,.14);
+  border: 1px solid rgba(245,184,46,.4); padding: 3px 10px; border-radius: 999px;
+}
+.inquiry-phone-box {
+  font-size: 17px; font-weight: 900; color: #fff; direction: ltr; text-align: center;
+  padding: 10px; border-radius: 12px; background: rgba(255,255,255,.05);
+  border: 1px dashed rgba(185,198,221,.35); letter-spacing: 1px;
+}
+
+.headrow, .actions, .meals, .report-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.student-toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.headrow { justify-content: space-between; }
+.report-controls > div { flex: 1; min-width: 180px; }
+
+.menu-dropdown-wrap { position: relative; display: inline-flex; align-items: center; gap: 10px; z-index: 60; }
+.hamburger-btn {
+  padding: 10px 15px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(30,91,255,.35), rgba(139,92,246,.35));
+  border: 1.5px solid var(--gold); color: #fff; display: inline-flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 800;
+}
+.hamburger-lines { display: inline-flex; flex-direction: column; justify-content: space-between; width: 22px; height: 16px; }
+.hamburger-lines span { display: block; height: 2.8px; width: 100%; background: var(--gold); border-radius: 4px; }
+.nav-dropdown-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; min-width: 230px;
+  background: rgba(7, 17, 46, .97); border: 1.5px solid var(--gold); border-radius: 16px;
+  padding: 8px; box-shadow: 0 22px 50px rgba(0,0,0,.72); backdrop-filter: blur(16px);
+  display: flex; flex-direction: column; gap: 6px; z-index: 999;
+}
+.nav-dropdown-menu[hidden] { display: none; }
+.nav-dropdown-item {
+  width: 100%; justify-content: flex-start; text-align: right; padding: 11px 14px; border-radius: 11px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(185,198,221,.18); color: #fff; font-size: 14px; font-weight: 700;
+}
+.nav-dropdown-item.active { background: linear-gradient(135deg, var(--gold), #ffcf5a); color: #1a1200; border-color: var(--gold); font-weight: 900; }
+
+.pill {
+  background: rgba(245,184,46,.16); border: 1px solid var(--gold); color: var(--gold-soft);
+  padding: 7px 13px; border-radius: 30px; font-size: 12px; font-weight: bold;
+}
+.pill.online { background: rgba(37,211,102,.16); border-color: #25d366; color: #8ef5b5; }
+.pill.online::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #25d366; margin-inline-end: 6px; animation: livePing 1.4s infinite;
+}
+@keyframes livePing {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,.7); }
+  100% { box-shadow: 0 0 0 10px rgba(37,211,102,0); }
+}
+.pill.offline { background: rgba(230,57,70,.18); border-color: var(--red); color: #ff9aa2; }
+
+.meal {
+  flex: 1; min-width: 195px; border: 1px solid var(--border); border-radius: 16px;
+  padding: 15px; background: rgba(255,255,255,.04); transition: border-color .2s, transform .2s;
+}
+.meal strong { display: block; font-size: 17px; color: var(--gold); margin-bottom: 4px; }
+.meal small { display: block; margin-top: 3px; color: var(--silver); }
+.meal-count {
+  margin-top: 9px; background: rgba(30,91,255,.22); border: 1px solid rgba(30,91,255,.45);
+  color: #dce8ff; font-weight: bold; padding: 7px 10px; border-radius: 10px; font-size: 13px;
+}
+.meal button { margin-top: 10px; width: 100%; }
+
+.counters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.counter-card {
+  border-radius: 16px; padding: 16px; border: 1px solid var(--border); background: rgba(255,255,255,.05);
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 128px;
+  transition: transform .2s, border-color .2s, box-shadow .2s; cursor: pointer; user-select: none; position: relative; overflow: hidden;
+}
+.counter-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, transparent, var(--c, var(--gold)), transparent); }
+.present-box { --c: #4f8bff; }
+.counter-card.active-card { outline: 2px solid var(--gold); box-shadow: 0 0 22px rgba(245,184,46,.28); }
+.counter-card.present-box { background: linear-gradient(160deg, rgba(30,91,255,.24), rgba(255,255,255,.04)); border-color: rgba(30,91,255,.55); }
+.counter-title { font-size: 15px; font-weight: bold; color: var(--gold-soft); }
+.counter-value-row { display: flex; align-items: baseline; gap: 6px; margin: 8px 0 4px; }
+.counter-main { font-size: 32px; font-weight: 900; color: #fff; line-height: 1; }
+.counter-total { font-size: 16px; font-weight: bold; color: var(--silver); }
+.counter-sub { font-size: 11px; color: var(--silver); }
+.progress-track { width: 100%; height: 7px; background: rgba(255,255,255,.14); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan), var(--gold)); border-radius: 99px; transition: width .35s ease; }
+
+.travel-rect-counter {
+  width: 100%; border-radius: 18px; padding: 20px 24px; margin-top: 14px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, .22), rgba(30, 91, 255, .24));
+  border: 1.5px solid var(--gold); cursor: pointer; user-select: none;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.travel-rect-counter.dorm-rect-counter {
+  background: linear-gradient(135deg, rgba(37, 211, 102, .20), rgba(30, 91, 255, .26));
+  border-color: #38e57d;
+}
+.travel-rect-num { font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1; direction: ltr; unicode-bidi: isolate; }
+.dorm-rect-counter .travel-rect-num { color: #8ef5b5; }
+
+.counter-detail-panel {
+  margin-top: 14px; background: rgba(4, 12, 31, .78); border: 1px solid rgba(245, 184, 46, .42);
+  border-radius: 16px; padding: 16px;
+}
+.counter-detail-header {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(185,198,221,.18);
+}
+.counter-detail-title { font-size: 15px; font-weight: bold; color: var(--gold); }
+
+.two-cols-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.split-col { border: 1px solid rgba(185,198,221,.22); border-radius: 14px; padding: 12px; background: rgba(255,255,255,.03); }
+.split-col.ate-col { border-color: rgba(37,211,102,.5); background: rgba(37,211,102,.07); }
+.split-col.not-ate-col { border-color: rgba(255,159,28,.55); background: rgba(255,159,28,.07); }
+.split-col-header {
+  font-size: 15px; font-weight: bold; padding-bottom: 8px; margin-bottom: 8px;
+  border-bottom: 1px solid rgba(185,198,221,.15); display: flex; justify-content: space-between; align-items: center;
+}
+.ate-col .split-col-header { color: #8ef5b5; }
+.not-ate-col .split-col-header { color: #ffc168; }
+
+.detail-list-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 8px; border-bottom: 1px solid rgba(185,198,221,.12); font-size: 13px; flex-wrap: wrap;
+}
+.detail-list-item:last-child { border-bottom: 0; }
+
+.student-name-present { color: #38e57d !important; font-weight: 800; }
+.student-name-runaway { color: #ff5c6c !important; font-weight: 800; }
+.student-name-absent  { color: #ff9f1c !important; font-weight: 800; }
+
+.detail-id-badge {
+  background: rgba(255,255,255,.08); border: 1px solid var(--border); color: var(--gold-soft);
+  padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: bold;
+}
+.mini-action-btn { padding: 5px 10px !important; font-size: 11px !important; border-radius: 8px !important; }
+
+.meal-pills-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+.meal-tag {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 7px;
+  border: 1px solid rgba(185,198,221,.25); background: rgba(255,255,255,.05); color: var(--silver);
+}
+.meal-tag.ate { border-color: rgba(37,211,102,.6); background: rgba(37,211,102,.18); color: #8ef5b5; }
+.meal-tag.not-ate { border-color: rgba(230,57,70,.45); background: rgba(230,57,70,.14); color: #ffa5ad; }
+
+.runaway-alert-banner {
+  margin-top: 14px; border-radius: 16px; padding: 15px 18px;
+  background: linear-gradient(135deg, rgba(230,57,70,.24), rgba(110,12,24,.35));
+  border: 1.5px solid #ff6b78;
+}
+.runaway-alert-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.runaway-alert-title { font-size: 16px; font-weight: 900; color: #ffc2c7; display: flex; align-items: center; gap: 8px; }
+.runaway-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.runaway-chip {
+  background: rgba(4, 12, 31, .72); border: 1px solid rgba(255,107,120,.65); border-radius: 12px;
+  padding: 8px 12px; font-size: 13px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.runaway-chip b { color: #ff5c6c; }
+
+.school-layout { display: grid; grid-template-columns: 265px 1fr; gap: 16px; align-items: start; margin-top: 14px; }
+.grades-sidebar { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 14px; }
+.grade-nav-btn {
+  width: 100%; padding: 14px 16px; border-radius: 16px; background: rgba(6, 16, 45, .62);
+  border: 1px solid var(--border); color: #fff; display: flex; flex-direction: column; align-items: flex-start; text-align: right; gap: 6px;
+}
+.grade-nav-btn.active { background: linear-gradient(135deg, rgba(30,91,255,.38), rgba(139,92,246,.3)); border-color: var(--gold); }
+.grade-detail-pane { border: 1px solid var(--border); border-radius: 18px; background: rgba(6, 16, 45, .52); padding: 16px; min-height: 220px; }
+
+.grade-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.mini-badge {
+  font-size: 11px; font-weight: bold; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(255,255,255,.07); color: var(--silver);
+}
+.mini-badge.present { border-color: rgba(37,211,102,.5); color: #8ef5b5; background: rgba(37,211,102,.14); }
+.mini-badge.absent  { border-color: rgba(255,159,28,.6); color: #ffc168; background: rgba(255,159,28,.16); }
+.mini-badge.home    { border-color: rgba(255,159,28,.75); color: #ffd180; background: rgba(255,159,28,.22); }
+.mini-badge.runaway { border-color: #ff6b78; color: #ffc2c7; background: rgba(230,57,70,.28); }
+
+.classes-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.class-btn {
+  width: 100%; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.06);
+  border: 1px solid var(--border); color: var(--silver); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: right;
+}
+.class-btn.active { background: linear-gradient(135deg, rgba(245,184,46,.24), rgba(30,91,255,.32)); border-color: var(--gold); color: #fff; }
+.class-ratio-big { font-size: 20px; font-weight: 900; color: #fff; line-height: 1.1; }
+.class-ratio-big span { font-size: 13px; font-weight: 700; color: var(--silver); }
+
+.class-toolbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 14px; margin-bottom: 14px; border-radius: 14px; background: rgba(30, 91, 255, .14); border: 1px solid rgba(160, 190, 255, .28);
+}
+.class-big-counter {
+  display: flex; align-items: baseline; gap: 8px; background: rgba(4, 12, 31, .65);
+  border: 1px solid var(--gold); padding: 8px 14px; border-radius: 12px;
+}
+.class-big-counter .num { font-size: 26px; font-weight: 900; color: #8ef5b5; line-height: 1; }
+.class-big-counter .tot { font-size: 15px; font-weight: bold; color: var(--gold-soft); }
+
+.bulk-add-box { background: rgba(30,91,255,.1); border: 1px solid rgba(160,190,255,.26); border-radius: 16px; padding: 14px; margin-top: 12px; }
+
+.bot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.bot-box { border: 1px solid var(--border); border-radius: 16px; padding: 16px; background: rgba(255,255,255,.03); }
+.bot-box h3 { color: var(--gold); font-size: 16px; margin-bottom: 6px; }
+
+.check-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; color: var(--gold-soft); font-size: 14px; }
+.check-row input[type="checkbox"] { width: auto; margin: 0; transform: scale(1.2); accent-color: var(--gold); }
+
+.camera {
+  background: #030917; border: 1px solid var(--border); border-radius: 16px;
+  min-height: 230px; display: grid; place-items: center; overflow: hidden;
+  position: relative; color: #fff; margin: 10px 0;
+}
+video { width: 100%; max-height: 340px; object-fit: cover; }
+#cameraMsg { padding: 20px; text-align: center; color: var(--silver); }
+
+.notice {
+  padding: 14px 16px; background: rgba(30,91,255,.18);
+  border: 1px solid rgba(30,91,255,.45); border-right: 4px solid var(--gold);
+  border-radius: 12px; margin: 12px 0; font-size: 14px; color: #fff;
+}
+.notice.good { background: rgba(37,211,102,.18); border-color: #25d366; border-right: 4px solid #25d366; color: #9bf7be; }
+.notice.bad { background: rgba(230,57,70,.18); border-color: var(--red); border-right-color: var(--red); color: #ffa5ad; }
+
+#centerFeedback {
+  position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 12, 31, .45); backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none; transition: opacity .22s ease;
+}
+#centerFeedback.show { opacity: 1; }
+.feedback-box {
+  width: 230px; padding: 28px 20px; border-radius: 26px; text-align: center;
+  border: 2px solid rgba(255,255,255,.25); box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  transform: scale(.82); transition: transform .22s ease;
+}
+#centerFeedback.show .feedback-box { animation: fbFlip .45s cubic-bezier(.2,1.4,.4,1) forwards; }
+@keyframes fbFlip {
+  0% { transform: perspective(600px) rotateY(-80deg) scale(.7); }
+  100% { transform: perspective(600px) rotateY(0) scale(1); }
+}
+.feedback-box.ok { background: linear-gradient(160deg, rgba(16, 110, 58, .96), rgba(8, 52, 28, .98)); border-color: #38e57d; color: #b7ffd3; }
+.feedback-box.err { background: linear-gradient(160deg, rgba(155, 24, 36, .96), rgba(68, 8, 15, .98)); border-color: #ff6b78; color: #ffc2c7; }
+.feedback-symbol { font-size: 74px; line-height: 1; font-weight: 900; margin-bottom: 10px; }
+.feedback-text { font-size: 14px; font-weight: bold; line-height: 1.5; }
+
+#tuesdayTravelModal {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(3, 8, 22, .72); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+#tuesdayTravelModal[hidden] { display: none; }
+.travel-modal-card {
+  width: 100%; max-width: 420px; border-radius: 22px; padding: 22px;
+  background: linear-gradient(160deg, rgba(14, 26, 62, .97), rgba(5, 13, 34, .99));
+  border: 1.5px solid var(--gold); text-align: center;
+}
+.travel-modal-card h3 { color: var(--gold); font-size: 19px; margin-bottom: 8px; }
+.travel-modal-card p { font-size: 13px; color: var(--silver); margin-bottom: 16px; }
+.travel-modal-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.travel-btn-resident { background: linear-gradient(135deg, #16a34a, #25d366); color: #051c0e; }
+.travel-btn-traveler { background: linear-gradient(135deg, #d97706, #f59e0b); color: #1f1200; }
+
+.student {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  border-bottom: 1px solid rgba(185,198,221,.15); padding: 12px 6px; border-radius: 10px;
+}
+.student:last-child { border: 0; }
+.student small { display: block; color: var(--silver); margin-top: 2px; }
+.student button { padding: 8px 12px; font-size: 12px; }
+
+.filebtn input { display: none; }
+.warning {
+  background: rgba(245,184,46,.14); border: 1px solid rgba(245,184,46,.45);
+  border-right: 4px solid var(--gold); padding: 12px 14px; border-radius: 12px;
+  color: var(--gold-soft); font-size: 13px; margin-top: 14px;
+}
+
+.bar-row { margin: 10px 0; font-size: 13px; color: var(--silver); }
+.bar-bg { background: rgba(255,255,255,.1); border-radius: 8px; height: 14px; overflow: hidden; margin-top: 5px; }
+.bar-fill { background: linear-gradient(90deg, var(--blue), var(--gold)); height: 100%; transition: width .3s; }
+
+footer { max-width: 1020px; margin: 22px auto 10px; text-align: left; color: var(--silver); font-size: 15px; }
+center { font-size: 14px; color: white; }
+
+@media (max-width: 820px) {
+  .counters-grid, .two-cols-split, .bot-grid, .school-layout { grid-template-columns: 1fr; }
+  .grades-sidebar { position: static; }
+}
+@media (max-width: 580px) {
+  body { padding: 12px; }
+  header { padding: 16px; gap: 12px; }
+  .header-logo { width: 56px; height: 56px; }
+  .panel { padding: 15px; }
+  .portal-grid, .inquiries-grid, .classes-row, .travel-modal-btns { grid-template-columns: 1fr; }
+  .actions > *, .student-toolbar > * { flex: 1; }
+  .counter-main { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+
+<div id="tuesdayTravelModal" hidden role="dialog" aria-modal="true">
+  <div class="travel-modal-card">
+    <h3>تنبيه طابور يوم الثلاثاء</h3>
+    <p id="tuesdayTravelDesc">اختر حالة الطالب: مقيم أم مسافر (من بداية غداء الخميس حتى غداء السبت، ويعود تلقائيًا في عشاء السبت أو أي وجبة تالية).</p>
+    <div class="travel-modal-btns">
+      <button type="button" id="chooseResidentBtn" class="travel-btn-resident">✓ مقيم</button>
+      <button type="button" id="chooseTravelerBtn" class="travel-btn-traveler">✈ مسافر</button>
+    </div>
+  </div>
+</div>
+
+<div id="centerFeedback" aria-hidden="true">
+  <div id="feedbackBox" class="feedback-box ok">
+    <div id="feedbackSymbol" class="feedback-symbol">✓</div>
+    <div id="feedbackText" class="feedback-text">تم التسجيل</div>
+  </div>
+</div>
+
+<header>
+  <img src="logo.png" alt="ATOMERS Logo" class="header-logo" onerror="this.style.display='none'">
+  <div class="header-titles">
+    <div class="brand"><span>ATOMERS</span></div>
+    <div class="sub">El Dabaa Nuclear School</div>
+  </div>
+  <div class="atom3d" aria-hidden="true">
+    <div class="core">
+      <i class="nuc"></i>
+      <b class="ring r1"></b><b class="ring r2"></b><b class="ring r3"></b>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="portalHome" class="panel">
+    <h1>مرحباً بك في نظام ATOMERS</h1>
+    <p>اختر القسم المطلوب للمتابعة:</p>
+
+    <div class="portal-grid">
+      <button type="button" class="portal-tile" data-portal="school" style="--tile-accent:#22d3ee">
+        <div class="portal-icon-circle" aria-hidden="true">🏫</div>
+        <div class="portal-tile-title">المدرسة</div>
+        <div class="portal-tile-sub">حضور وغياب الطابور المدرسي، السكن، والسفر</div>
+        <span class="portal-badge">🔒 يتطلب باسورد المدرسة</span>
+      </button>
+
+      <button type="button" class="portal-tile" data-portal="admin" style="--tile-accent:#f5b82e">
+        <div class="portal-icon-circle" aria-hidden="true">🍽️</div>
+        <div class="portal-tile-title">المطعم</div>
+        <div class="portal-tile-sub">تسجيل حضور الوجبات (الفطار، الغداء، العشاء) والتقارير</div>
+        <span class="portal-badge">🔒 يتطلب باسورد المطعم</span>
+      </button>
+
+      <button type="button" class="portal-tile" data-portal="designer" style="--tile-accent:#a78bfa">
+        <div class="portal-icon-circle" aria-hidden="true">⚙️</div>
+        <div class="portal-tile-title">الإدارة</div>
+        <div class="portal-tile-sub">إدارة الطلاب، طباعة QR، إعدادات المواعيد والبوت</div>
+        <span class="portal-badge">🔒 يتطلب باسورد الإدارة</span>
+      </button>
+
+      <button type="button" class="portal-tile" data-portal="inquiries" style="--tile-accent:#25d366">
+        <div class="portal-icon-circle" aria-hidden="true">📞</div>
+        <div class="portal-tile-title">الاستفسارات</div>
+        <div class="portal-tile-sub">أرقام التواصل المباشر والدعم الفني للمشرفين والطلاب</div>
+        <span class="portal-badge open-badge">✓ مفتوح بدون باسورد</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="login" class="panel" hidden>
+    <div class="headrow">
+      <h1 dir="ltr" style="margin:0">Welcome!</h1>
+      <button type="button" id="backToPortalFromLogin" class="secondary" style="padding:7px 12px;font-size:12px">رجوع للأقسام ↪</button>
+    </div>
+
+    <div class="login-section-header">
+      <div class="login-section-icon" id="loginSelectedIcon">🔒</div>
+      <div>
+        <strong id="loginSelectedTitle" style="font-size:16px;color:var(--gold);display:block">تسجيل الدخول</strong>
+        <small id="loginSelectedHint" class="muted">أدخل الباسورد المخصص لهذا القسم</small>
+      </div>
+    </div>
+
+    <input id="pin" type="password" inputmode="numeric" placeholder="أدخل الباسورد">
+    <button id="loginBtn">ENTER</button>
+  </section>
+
+  <section id="inquiriesSection" class="panel" hidden>
+    <div class="headrow">
+      <div>
+        <h1>الاستفسارات والتواصل</h1>
+        <p>أرقام التواصل المباشر الخاصة بالمدرسة والإشراف:</p>
+      </div>
+      <button type="button" id="backToPortalFromInquiries" class="secondary">رجوع للرئيسية ↪</button>
+    </div>
+
+    <div class="inquiries-grid">
+      <div class="inquiry-slot-card">
+        <div class="inquiry-slot-top"><span class="inquiry-slot-num">📞 رقم التواصل 1</span><span class="muted">إشراف المدرسة</span></div>
+        <div class="inquiry-phone-box" id="inquiryPhone1">— يُضاف الرقم هنا —</div>
+      </div>
+      <div class="inquiry-slot-card">
+        <div class="inquiry-slot-top"><span class="inquiry-slot-num">📞 رقم التواصل 2</span><span class="muted">إشراف السكن</span></div>
+        <div class="inquiry-phone-box" id="inquiryPhone2">— يُضاف الرقم هنا —</div>
+      </div>
+      <div class="inquiry-slot-card">
+        <div class="inquiry-slot-top"><span class="inquiry-slot-num">📞 رقم التواصل 3</span><span class="muted">إشراف المطعم</span></div>
+        <div class="inquiry-phone-box" id="inquiryPhone3">— يُضاف الرقم هنا —</div>
+      </div>
+      <div class="inquiry-slot-card">
+        <div class="inquiry-slot-top"><span class="inquiry-slot-num">📞 رقم التواصل 4</span><span class="muted">الدعم الفني (ATOMERS)</span></div>
+        <div class="inquiry-phone-box" id="inquiryPhone4">— يُضاف الرقم هنا —</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <div class="headrow" style="margin-bottom:12px">
+      <div class="menu-dropdown-wrap" id="menuDropdownWrap">
+        <button type="button" id="navMenuToggleBtn" class="hamburger-btn" aria-expanded="false" aria-label="قائمة الصفحات">
+          <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="currentNavLabel">القائمة</span>
+        </button>
+        <div id="navDropdownMenu" class="nav-dropdown-menu" hidden></div>
+      </div>
+      <button id="logoutBtn" class="secondary" style="padding:10px 14px;font-size:12px">خروج للرئيسية ↩</button>
+    </div>
+
+    <section id="dashboard" class="panel page">
+      <div class="headrow">
+        <div>
+          <h1>المطعم</h1>
+          <p id="today"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="refreshCloud" class="secondary" style="padding:7px 12px;font-size:12px">تحديث ↻</button>
+          <span id="net" class="pill">جاري الاتصال...</span>
+        </div>
+      </div>
+
+      <div class="meals" id="mealCards"></div>
+
+      <div class="counters-grid">
+        <div class="counter-card present-box" id="cardBreakfast">
+          <span class="counter-title" id="breakfastCardTitle">الفطار</span>
+          <div class="counter-value-row">
+            <span class="counter-main" id="breakfastPresentCount">0</span>
+            <span class="counter-total" id="breakfastOutOf">/ 0</span>
+          </div>
+          <span class="counter-sub" id="breakfastSubText">0% • اضغط لعرض من أكل ومن لم يأكل</span>
+          <div class="progress-track"><div class="progress-fill" id="breakfastBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="counter-card present-box" id="cardLunch">
+          <span class="counter-title" id="lunchCardTitle">الغداء</span>
+          <div class="counter-value-row">
+            <span class="counter-main" id="lunchPresentCount">0</span>
+            <span class="counter-total" id="lunchOutOf">/ 0</span>
+          </div>
+          <span class="counter-sub" id="lunchSubText">0% • اضغط لعرض من أكل ومن لم يأكل</span>
+          <div class="progress-track"><div class="progress-fill" id="lunchBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="counter-card present-box" id="cardDinner">
+          <span class="counter-title" id="dinnerCardTitle">العشاء</span>
+          <div class="counter-value-row">
+            <span class="counter-main" id="dinnerPresentCount">0</span>
+            <span class="counter-total" id="dinnerOutOf">/ 0</span>
+          </div>
+          <span class="counter-sub" id="dinnerSubText">0% • اضغط لعرض من أكل ومن لم يأكل</span>
+          <div class="progress-track"><div class="progress-fill" id="dinnerBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div id="counterDetailBox" class="counter-detail-panel" hidden>
+        <div class="counter-detail-header">
+          <span id="counterDetailTitle" class="counter-detail-title">القائمة</span>
+          <button id="closeCounterDetail" class="secondary" style="padding:5px 10px;font-size:12px">إغلاق ✕</button>
+        </div>
+        <div id="counterDetailList"></div>
+      </div>
+
+      <h2>آخر التسجيلات</h2>
+      <div id="recent"></div>
+
+      <div class="report-block">
+        <h2>تقارير الحضور</h2>
+        <div class="report-controls">
+          <div><label for="reportDate">تحديد يوم التقرير</label><input type="date" id="reportDate"></div>
+        </div>
+        <div id="dailyReport"></div>
+        <div id="monthlyReport"></div>
+        <div id="monthChart"></div>
+        <button id="exportReport" class="secondary" style="margin-top:10px">تصدير التقرير المحدد CSV</button>
+      </div>
+    </section>
+
+    <section id="comprehensive" class="panel page" hidden>
+      <div class="headrow">
+        <div>
+          <h1>المدرسة — حضور وغياب الطابور والسكن</h1>
+          <p id="schoolWindowStatus">تحديد السفر من طابور الثلاثاء يبدأ من غداء الخميس حتى غداء السبت، ويعود مقيمًا من عشاء السبت أو أي وجبة تالية.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" id="schoolEscapeAuditBtn" class="escape-audit-btn">🚨 رصد الهروب</button>
+          <button type="button" id="schoolManualQueueBtn" class="manual-open-btn">فتح الطابور الآن</button>
+          <button type="button" id="schoolExportExcelBtn" class="excel-wa-btn">📊 تصدير Excel</button>
+        </div>
+      </div>
+
+      <div class="grade-badges" id="compSummaryBadges" style="margin-top:10px"></div>
+      <div id="schoolActionStatus" class="notice" hidden></div>
+
+      <div id="runawayAlertSection" class="runaway-alert-banner" hidden>
+        <div class="runaway-alert-header">
+          <div class="runaway-alert-title"><span>🚨 إعلان وتنبيه: هروب في السكن</span></div>
+          <span id="runawayTotalBadge" class="mini-badge runaway">0 هارب</span>
+        </div>
+        <div id="runawayListChips" class="runaway-chips"></div>
+      </div>
+
+      <div class="school-layout">
+        <aside class="grades-sidebar" id="gradesSidebar"></aside>
+        <div class="grade-detail-pane" id="gradeDetailPane"></div>
+      </div>
+    </section>
+
+    <section id="dorm" class="panel page" hidden>
+      <div class="headrow">
+        <div>
+          <h1>السكن — إجمالي الطلاب</h1>
+          <p>يعرض عدد السكن بصيغة (العدد/الاجمالي)، مع حالة الوجبات والحضور والغياب والهروب.</p>
+        </div>
+        <span id="dormPageBadge" class="pill online">إجمالي السكن</span>
+      </div>
+      <div id="dormActionStatus" class="notice" hidden></div>
+      <div id="dormRectCounter" class="travel-rect-counter dorm-rect-counter" role="button" tabindex="0">
+        <div>
+          <div style="font-size:18px;font-weight:900;color:#fff">🏢 عدد السكن (العدد/الاجمالي)</div>
+          <div class="muted" id="dormCounterHint" style="margin-top:4px">اضغط هنا لعرض أسماء جميع طلاب السكن ▼</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+          <span class="travel-rect-num" id="dormRectCountNum">0/0</span>
+          <span style="font-size:14px;font-weight:bold;color:var(--silver)" id="dormRectSubInfo"></span>
+        </div>
+      </div>
+      <div id="dormDropdownPanel" class="counter-detail-panel" hidden>
+        <div class="counter-detail-header">
+          <span id="dormDropdownTitle" class="counter-detail-title">قائمة طلاب السكن (0)</span>
+          <span class="muted">اضغط على العداد أعلاه للإغلاق ▲</span>
+        </div>
+        <input id="dormListSearchInput" placeholder="بحث سريع داخل طلاب السكن بالاسم أو الكود..." style="margin-bottom:10px">
+        <div id="dormDropdownList"></div>
+      </div>
+    </section>
+
+    <section id="travel" class="panel page" hidden>
+      <div class="headrow">
+        <div>
+          <h1>صفحة السفر والإقامة</h1>
+          <p>إدارة المسافرين والمقيمين يدويًا — اضغط على عداد المسافرين لعرض أو إغلاق قائمة الأسماء.</p>
+        </div>
+        <span id="travelPageBadge" class="pill">مقيم / مسافر</span>
+      </div>
+      <div id="travelRectCounter" class="travel-rect-counter" role="button" tabindex="0">
+        <div>
+          <div style="font-size:18px;font-weight:900;color:#fff">✈ عدد الطلاب المسافرين حاليًا</div>
+          <div class="muted" id="travelCounterHint" style="margin-top:4px">اضغط هنا لعرض قائمة أسماء المسافرين</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:8px">
+          <span class="travel-rect-num" id="travelRectCountNum">0</span>
+          <span style="font-size:16px;font-weight:bold;color:var(--silver)" id="travelRectOutOf">من 0</span>
+        </div>
+      </div>
+      <div id="travelersDropdownPanel" class="counter-detail-panel" hidden>
+        <div class="counter-detail-header">
+          <span id="travelersDropdownTitle" class="counter-detail-title">قائمة الطلاب المسافرين</span>
+          <span class="muted">اضغط على العداد المستطيلي أعلاه للإغلاق</span>
+        </div>
+        <div id="travelersDropdownList"></div>
+      </div>
+      <div style="margin-top:20px">
+        <h2 style="margin-top:0">تغيير حالة الطالب يدويًا (مقيم ↔ مسافر)</h2>
+        <input id="travelSearchInput" placeholder="ابحث بالاسم أو رقم الطالب لتغيير حالته...">
+        <div id="travelSearchResults" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section id="scan" class="panel page" hidden>
+      <div class="headrow">
+        <div>
+          <h1 id="scanPageHeading">مسح QR — تسجيل الحضور</h1>
+          <p id="scanStatusHint">يتم تحديد جهة التسجيل تلقائيًا حسب الوقت.</p>
+        </div>
+        <div id="escapeAuditControls" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span id="escapeScannedBadge" class="pill online">تم رصد: 0</span>
+          <button type="button" id="finishEscapeAuditBtn" class="finish-escape-btn" disabled>✓ انتهاء الرصد</button>
+        </div>
+      </div>
+      <select id="mealSelect" disabled></select>
+      <div class="camera">
+        <video id="video" playsinline muted></video>
+        <div id="cameraMsg">جاري التحقق من الموعد المفتوح...</div>
+      </div>
+      <div class="actions">
+        <button id="startCamera">تشغيل الكاميرا</button>
+        <button id="stopCamera" class="secondary">إيقاف</button>
+      </div>
+      <div id="scanResult" class="notice">بانتظار موعد مفتوح (الطابور أو إحدى الوجبات).</div>
+      <p class="muted">تسجيل يدوي سريع بالاسم أو الكود:</p>
+      <input id="manualSearch" placeholder="ابحث بالاسم أو رقم الطالب">
+      <div id="manualResults"></div>
+    </section>
+
+    <section id="students" class="panel page" hidden>
+      <h1>إدارة الطلاب</h1>
+      <div class="actions">
+        <input id="newName" placeholder="اسم الطالب">
+        <input id="newCode" placeholder="رقم الطالب / كود فريد">
+        <select id="newGrade" style="max-width:170px">
+          <option value="1">الفرقة الأولى</option>
+          <option value="2">الفرقة الثانية</option>
+          <option value="3">الفرقة الثالثة</option>
+          <option value="4">الفرقة الرابعة</option>
+          <option value="5">الفرقة الخامسة</option>
+        </select>
+        <select id="newClass" style="max-width:175px">
+          <option value="1">أولى أول</option>
+          <option value="2">أولى تاني</option>
+          <option value="3">أولى تالت</option>
+        </select>
+        <button id="addStudent">إضافة طالب</button>
+      </div>
+
+      <div class="bulk-add-box">
+        <strong style="color:var(--gold-soft);font-size:14px">⚡ إضافة سريعة لعدة طلاب دفعة واحدة</strong>
+        <div class="actions" style="margin-top:6px">
+          <select id="bulkGrade" style="max-width:180px">
+            <option value="1">الفرقة الأولى</option>
+            <option value="2">الفرقة الثانية</option>
+            <option value="3">الفرقة الثالثة</option>
+            <option value="4">الفرقة الرابعة</option>
+            <option value="5">الفرقة الخامسة</option>
+          </select>
+          <select id="bulkClass" style="max-width:180px">
+            <option value="1">أولى أول</option>
+            <option value="2">أولى تاني</option>
+            <option value="3">أولى تالت</option>
+          </select>
+          <button type="button" id="bulkAddBtn">إضافة القائمة دفعة واحدة</button>
+        </div>
+        <textarea id="bulkStudentsText" rows="4" placeholder="مثال: 1001 - أحمد محمد علي"></textarea>
+        <div id="bulkAddStatus" class="notice" hidden></div>
+      </div>
+
+      <div class="student-toolbar">
+        <button id="printAllCards">طباعة بطاقات QR للجميع</button>
+        <button id="exportStudents" class="secondary">تصدير الطلاب Excel</button>
+        <button id="exportAttendance" class="secondary">تصدير حضور المطعم CSV</button>
+        <button id="exportSchoolAttendance" class="secondary">تصدير حضور الطابور CSV</button>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <label class="filebtn">استيراد طلاب من Excel أو CSV <input type="file" id="importFile" accept=".xlsx,.xls,.csv,text/csv"></label>
+      </div>
+      <div id="importStatus" class="notice" hidden></div>
+      <div id="studentList"></div>
+    </section>
+
+    <section id="settings" class="panel page" hidden>
+      <h1>إعدادات المواعيد (المطعم والطابور المدرسي)</h1>
+      <div class="meals" id="mealSettings"></div>
+
+      <h2>إعدادات البوت التلقائي (واتساب UltraMsg + تليجرام Bot)</h2>
+      <div class="bot-grid">
+        <div class="bot-box">
+          <h3>💬 بوت واتساب (UltraMsg)</h3>
+          <label>رقم الواتساب المستلم</label>
+          <input id="waPhoneInput" placeholder="201041270325" inputmode="tel" dir="ltr">
+          <label>Instance ID</label>
+          <input id="waPhoneIdInput" placeholder="instance198485" dir="ltr">
+          <label>Token</label>
+          <input id="waApiTokenInput" placeholder="31bx0dgylxzax07j" dir="ltr">
+          <label class="check-row"><input type="checkbox" id="waAutoSendToggle"><span>تفعيل الإرسال التلقائي لواتساب</span></label>
+        </div>
+
+        <div class="bot-box">
+          <h3>✈️ بوت تليجرام (Telegram Bot)</h3>
+          <label>Bot Token (من BotFather)</label>
+          <input id="tgBotTokenInput" placeholder="123456789:AAHxxxxxxxxxxxx" dir="ltr">
+          <label>Chat ID (المحادثة أو الجروب أو القناة)</label>
+          <input id="tgChatIdInput" placeholder="-1001234567890 أو 123456789" dir="ltr">
+          <label class="check-row"><input type="checkbox" id="tgAutoSendToggle"><span>تفعيل الإرسال التلقائي لبوت تليجرام</span></label>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:12px">
+        <button id="saveBotSettings">حفظ إعدادات البوت في السحابة</button>
+        <button id="testBotNow" class="secondary">ارسال كشف الغياب الفطار</button>
+        <button id="sendWaLunchNow" class="secondary">ارسال كشف الغياب الغداء</button>
+        <button id="sendWaDinnerNow" class="secondary">ارسال كشف الغياب العشاء</button>
+        <button id="sendCountsAllMealsNow" class="secondary">ارسال العدد في كل الوجبات</button>
+        <button id="testTelegramNow" class="secondary">✈️ اختبار إرسال تليجرام الآن</button>
+        <button id="sendSchoolWhatsappNow" class="excel-wa-btn">📲 إرسال كشف المدرسة واتساب</button>
+      </div>
+      <div id="waSettingsMsg" class="notice">إعدادات البوت (واتساب + تليجرام) جاهزة.</div>
+
+      <h2>إعدادات السحابة الخاصة (Firebase)</h2>
+      <label>رابط السحابة الخاصة (Firebase Realtime Database URL)</label>
+      <input id="cloudUrl" placeholder="https://zaki-3e902-default-rtdb.europe-west1.firebasedatabase.app" inputmode="url" dir="ltr">
+      <div class="actions">
+        <button id="saveCloudUrl">حفظ والاتصال بالسحابة</button>
+        <button id="pullFromCloud" class="secondary">تحديث من السحابة</button>
+        <button id="pushToCloud" class="secondary">رفع النسخة الحالية للسحابة</button>
+      </div>
+      <div id="cloudMessage" class="notice">المزامنة اللحظية المباشرة نشطة.</div>
+
+      <h2>الأمان والنسخ الاحتياطي</h2>
+      <label>تغيير باسورد المطعم</label>
+      <input id="newPin" type="password" inputmode="numeric" placeholder="باسورد جديد للمطعم (7890)">
+      <button id="savePin">حفظ باسورد المطعم</button>
+
+      <label style="margin-top:14px;display:block">تغيير باسورد المدرسة</label>
+      <input id="newSchoolPin" type="password" inputmode="numeric" placeholder="باسورد جديد للمدرسة (5555)">
+      <button id="saveSchoolPin" class="secondary">حفظ باسورد المدرسة</button>
+
+      <label style="margin-top:14px;display:block">تغيير باسورد الإدارة</label>
+      <input id="newDesignerPin" type="password" inputmode="numeric" placeholder="باسورد جديد للإدارة (1011)">
+      <button id="saveDesignerPin" class="secondary">حفظ باسورد الإدارة</button>
+
+      <div class="actions" style="margin-top:14px">
+        <button id="backup" class="secondary">تنزيل نسخة احتياطية JSON</button>
+        <label class="filebtn">استعادة نسخة احتياطية <input id="restore" type="file" accept=".json"></label>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><center>:Nuclear Batch 10 | Dabaa Nuclear School © 2026 | Made by</center><br/>
+Mohamed Ahmed Sobhy<br/>Mohamed Zaki<br/>Magdy Ayman<br/>Tarek Ibraheem<br/>, for All Atomers ⚛</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+const DEFAULT_CLOUD_URL = "https://zaki-3e902-default-rtdb.europe-west1.firebasedatabase.app";
+const STORAGE_KEY = 'atomers_cloud_url_v2';
+const PIN_CACHE_KEY = 'atomers_cached_pin_v3';
+const DESIGNER_PIN_CACHE_KEY = 'atomers_cached_designer_pin_v3';
+const SCHOOL_PIN_CACHE_KEY = 'atomers_cached_school_pin_v2';
+
+const ULTRAMSG_DEFAULTS = {
+  instanceId: 'instance198485',
+  token: '31bx0dgylxzax07j',
+  to: '201041270325',
+  timeZone: 'Africa/Cairo'
+};
+
+const GRADES_META = [
+  { id: '1', label: 'الفرقة الأولى' },
+  { id: '2', label: 'الفرقة الثانية' },
+  { id: '3', label: 'الفرقة الثالثة' },
+  { id: '4', label: 'الفرقة الرابعة' },
+  { id: '5', label: 'الفرقة الخامسة' }
+];
+const CLASSES_PER_GRADE = ['1', '2', '3'];
+
+function getGradeLabel(gradeId) { return GRADES_META.find(g => g.id === String(gradeId))?.label || `الفرقة ${gradeId}`; }
+function getSubDivisionLabel(gradeId, classId) {
+  const g = String(gradeId), c = String(classId);
+  if (g === '1') return c === '1' ? 'أولى أول' : c === '2' ? 'أولى تاني' : 'أولى تالت';
+  return c === '1' ? 'إلكترونيات' : c === '2' ? 'كهرباء' : c === '3' ? 'ميكانيكا' : `قسم ${c}`;
+}
+function getQrCardSubtitle(student) {
+  if (!student) return '';
+  const g = String(student.grade || '1'), c = String(student.classNum || '1');
+  return g === '1' ? String(student.id) : `${g}/${c} (${getSubDivisionLabel(g, c)})`;
+}
+
+const defaults = {
+  students: {},
+  attendance: {},
+  schoolAttendance: {},
+  manualRunaways: {},
+  telegramSentLog: {},
+  pin: '7890',
+  designerPin: '1011',
+  schoolPin: '5555',
+  forcedOpenMeal: null,
+  forcedOpenSchool: false,
+  schoolTime: { name: 'الطابور المدرسي', start: '07:30', end: '08:30' },
+  whatsapp: { phone: ULTRAMSG_DEFAULTS.to, apiToken: ULTRAMSG_DEFAULTS.token, phoneNumberId: ULTRAMSG_DEFAULTS.instanceId, autoSendOnEnd: true },
+  telegram: { botToken: '', chatId: '', autoSendOnEnd: true },
+  times: {
+    breakfast: { name: 'الفطار', start: '06:30', end: '07:30' },
+    lunch: { name: 'الغداء', start: '15:00', end: '16:30' },
+    dinner: { name: 'العشاء', start: '20:00', end: '21:00' }
+  }
+};
+
+let state = structuredClone(defaults);
+let stream = null, scanBusy = false, feedbackTimer = null;
+let cloudStream = null, reconnectTimer = null, scheduleWatchTimer = null, instantPollTimer = null;
+let role = null, selectedPortalTarget = null, lastRenderedSignature = '';
+let lastOpenSlotSnapshot = null, activeCounterMealKey = null, pendingTuesdayChoiceResolver = null;
+let selectedGradeId = '1', selectedClassId = null, isTravelersListOpen = false, isDormListOpen = false;
+let isEscapeAuditActive = false, escapeAuditScannedIds = new Set();
+
+const $ = id => document.getElementById(id);
+
+const PORTAL_META = {
+  school: { title: 'قسم المدرسة — حضور وغياب الطابور والسكن', hint: 'أدخل باسورد المدرسة المخصص للدخول', icon: '🏫' },
+  admin: { title: 'قسم المطعم — تسجيل الوجبات والتقارير', hint: 'أدخل باسورد المطعم المخصص للدخول', icon: '🍽️' },
+  designer: { title: 'قسم الإدارة — الطلاب والإعدادات', hint: 'أدخل باسورد الإدارة المخصص للدخول', icon: '⚙️' }
+};
+
+function showPortalHome() {
+  selectedPortalTarget = null;
+  $('portalHome').hidden = false; $('login').hidden = true; $('inquiriesSection').hidden = true; $('app').hidden = true;
+  $('pin').value = '';
+}
+function openPortalSection(target) {
+  if (target === 'inquiries') {
+    $('portalHome').hidden = true; $('login').hidden = true; $('app').hidden = true; $('inquiriesSection').hidden = false;
+    return;
+  }
+  selectedPortalTarget = target;
+  const meta = PORTAL_META[target] || PORTAL_META.school;
+  $('loginSelectedTitle').textContent = meta.title;
+  $('loginSelectedHint').textContent = meta.hint;
+  $('loginSelectedIcon').textContent = meta.icon;
+  $('pin').value = '';
+  $('portalHome').hidden = true; $('inquiriesSection').hidden = true; $('app').hidden = true; $('login').hidden = false;
+  setTimeout(() => $('pin').focus(), 80);
+}
+document.querySelectorAll('[data-portal]').forEach(btn => btn.onclick = () => openPortalSection(btn.dataset.portal));
+$('backToPortalFromLogin').onclick = showPortalHome;
+$('backToPortalFromInquiries').onclick = showPortalHome;
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+
+function showCenterFeedback(isOk, text) {
+  const wrap = $('centerFeedback'), box = $('feedbackBox'), sym = $('feedbackSymbol'), lbl = $('feedbackText');
+  if (!wrap || !box || !sym || !lbl) return;
+  box.className = 'feedback-box ' + (isOk ? 'ok' : 'err');
+  sym.textContent = isOk ? '✓' : '✕';
+  lbl.textContent = text;
+  wrap.classList.add('show');
+  if (feedbackTimer) clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => wrap.classList.remove('show'), 1700);
+}
+
+function promptTuesdayTravelChoice(student) {
+  return new Promise(resolve => {
+    pendingTuesdayChoiceResolver = resolve;
+    $('tuesdayTravelDesc').textContent = `الطالب: ${student.name} (${student.id}) — اختر حالته من بداية غداء الخميس: مقيم أم مسافر؟`;
+    $('tuesdayTravelModal').hidden = false;
+  });
+}
+function finishTuesdayChoice(choice) {
+  $('tuesdayTravelModal').hidden = true;
+  const r = pendingTuesdayChoiceResolver; pendingTuesdayChoiceResolver = null;
+  if (r) r(choice);
+}
+$('chooseResidentBtn').onclick = () => finishTuesdayChoice('resident');
+$('chooseTravelerBtn').onclick = () => finishTuesdayChoice('traveler');
+
+function getCloudUrl() { return (localStorage.getItem(STORAGE_KEY) || DEFAULT_CLOUD_URL || '').trim().replace(/\/+$/, ''); }
+function isCloudConfigured() { return getCloudUrl().startsWith('https://'); }
+function setCloudStatus(msg, type = '') { const el = $('cloudMessage'); if (el) { el.textContent = msg; el.className = 'notice ' + type; } }
+function setWaStatus(msg, type = '') { const el = $('waSettingsMsg'); if (el) { el.textContent = msg; el.className = 'notice ' + type; } }
+function setSchoolActionStatus(msg, type = '') { const el = $('schoolActionStatus'); if (el) { el.hidden = false; el.textContent = msg; el.className = 'notice ' + type; } }
+function setDormActionStatus(msg, type = '') { const el = $('dormActionStatus'); if (el) { el.hidden = false; el.textContent = msg; el.className = 'notice ' + type; } }
+function setImportStatus(msg, type = '') { const el = $('importStatus'); if (el) { el.hidden = false; el.textContent = msg; el.className = 'notice ' + type; } }
+function updateNetBadge(ok, text) { const b = $('net'); if (b) { b.textContent = text; b.className = 'pill ' + (ok ? 'online' : 'offline'); } }
+
+function normalizeState(raw) {
+  const cleanTimes = structuredClone(defaults.times);
+  if (raw?.times && typeof raw.times === 'object') {
+    for (const k of Object.keys(cleanTimes)) {
+      if (raw.times[k] && typeof raw.times[k] === 'object') {
+        cleanTimes[k] = { name: raw.times[k].name || cleanTimes[k].name, start: raw.times[k].start || cleanTimes[k].start, end: raw.times[k].end || cleanTimes[k].end };
+      }
+    }
+  }
+  const cleanStudents = {};
+  if (raw?.students && typeof raw.students === 'object') {
+    for (const [k, v] of Object.entries(raw.students)) {
+      const id = String(v?.id || k), name = String(v?.name || '').trim();
+      if (id && name) {
+        const grade = ['1','2','3','4','5'].includes(String(v?.grade)) ? String(v.grade) : '1';
+        const cls = ['1','2','3'].includes(String(v?.classNum)) ? String(v.classNum) : '1';
+        const isTraveler = Boolean(v?.travelScheduledFromThursday) || (v?.dormStatus === 'away_home' && v?.atHome !== true);
+        const isAtHome = Boolean(v?.atHome) && !isTraveler;
+        cleanStudents[id] = {
+          id, name, grade, classNum: cls,
+          dormStatus: (isTraveler || isAtHome) ? 'away_home' : 'in_dorm',
+          atHome: isAtHome, travelScheduledFromThursday: isTraveler, returnedAt: v?.returnedAt || null
+        };
+      }
+    }
+  }
+  return {
+    students: cleanStudents,
+    attendance: (raw?.attendance && typeof raw.attendance === 'object') ? raw.attendance : {},
+    schoolAttendance: (raw?.schoolAttendance && typeof raw.schoolAttendance === 'object') ? raw.schoolAttendance : {},
+    manualRunaways: (raw?.manualRunaways && typeof raw.manualRunaways === 'object') ? raw.manualRunaways : {},
+    telegramSentLog: (raw?.telegramSentLog && typeof raw.telegramSentLog === 'object') ? raw.telegramSentLog : {},
+    pin: raw?.pin ? String(raw.pin) : '7890',
+    designerPin: raw?.designerPin ? String(raw.designerPin) : '1011',
+    schoolPin: raw?.schoolPin ? String(raw.schoolPin) : '5555',
+    forcedOpenMeal: (typeof raw?.forcedOpenMeal === 'string' && cleanTimes[raw.forcedOpenMeal]) ? raw.forcedOpenMeal : null,
+    forcedOpenSchool: Boolean(raw?.forcedOpenSchool),
+    schoolTime: { name: raw?.schoolTime?.name || defaults.schoolTime.name, start: raw?.schoolTime?.start || defaults.schoolTime.start, end: raw?.schoolTime?.end || defaults.schoolTime.end },
+    whatsapp: {
+      phone: raw?.whatsapp?.phone ? String(raw.whatsapp.phone).replace(/[^\d]/g, '') : ULTRAMSG_DEFAULTS.to,
+      apiToken: raw?.whatsapp?.apiToken ? String(raw.whatsapp.apiToken).trim() : ULTRAMSG_DEFAULTS.token,
+      phoneNumberId: raw?.whatsapp?.phoneNumberId ? String(raw.whatsapp.phoneNumberId).trim() : ULTRAMSG_DEFAULTS.instanceId,
+      autoSendOnEnd: raw?.whatsapp?.autoSendOnEnd !== undefined ? Boolean(raw.whatsapp.autoSendOnEnd) : true
+    },
+    telegram: {
+      botToken: raw?.telegram?.botToken ? String(raw.telegram.botToken).trim() : '',
+      chatId: raw?.telegram?.chatId ? String(raw.telegram.chatId).trim() : '',
+      autoSendOnEnd: raw?.telegram?.autoSendOnEnd !== undefined ? Boolean(raw.telegram.autoSendOnEnd) : true
+    },
+    times: cleanTimes
+  };
+}
+
+function applyRemoteSnapshot(rawData) {
+  const normalized = normalizeState(rawData || {});
+  const sig = JSON.stringify(normalized);
+  state = normalized;
+  localStorage.setItem(PIN_CACHE_KEY, state.pin);
+  localStorage.setItem(DESIGNER_PIN_CACHE_KEY, state.designerPin);
+  localStorage.setItem(SCHOOL_PIN_CACHE_KEY, state.schoolPin);
+  if (sig !== lastRenderedSignature) {
+    lastRenderedSignature = sig;
+    if (!$('app').hidden) render();
+  }
+}
+
+function applyStreamMutation(path, data) {
+  const cleanPath = String(path || '/').replace(/^\/+|\/+$/g, '');
+  if (!cleanPath) return applyRemoteSnapshot(data);
+  const parts = cleanPath.split('/').map(p => decodeURIComponent(p));
+  const rawTree = structuredClone(state);
+  let cursor = rawTree;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const seg = parts[i];
+    if (!cursor[seg] || typeof cursor[seg] !== 'object') cursor[seg] = {};
+    cursor = cursor[seg];
+  }
+  const leaf = parts[parts.length - 1];
+  if (data === null) delete cursor[leaf]; else cursor[leaf] = data;
+  applyRemoteSnapshot(rawTree);
+}
+
+function startRealtimeCloudStream() {
+  stopRealtimeCloudStream();
+  if (!navigator.onLine) return updateNetBadge(false, 'لا يوجد اتصال بالإنترنت');
+  if (!isCloudConfigured()) return updateNetBadge(false, 'السحابة غير مربوطة');
+  try {
+    cloudStream = new EventSource(`${getCloudUrl()}/atomers_data.json`);
+    cloudStream.onopen = () => updateNetBadge(true, 'متصل لحظيًا ●');
+    cloudStream.addEventListener('put', e => { try { const m = JSON.parse(e.data); applyStreamMutation(m.path, m.data); updateNetBadge(true, 'متصل لحظيًا ●'); } catch {} });
+    cloudStream.addEventListener('patch', e => {
+      try {
+        const m = JSON.parse(e.data);
+        if (m?.data && typeof m.data === 'object') {
+          const base = String(m.path || '/').replace(/^\/+|\/+$/g, '');
+          for (const [k, v] of Object.entries(m.data)) applyStreamMutation(base ? `${base}/${k}` : k, v);
+        }
+        updateNetBadge(true, 'متصل لحظيًا ●');
+      } catch {}
+    });
+    cloudStream.onerror = () => {
+      updateNetBadge(false, 'إعادة ربط البث...');
+      stopRealtimeCloudStream();
+      reconnectTimer = setTimeout(() => { if (role && navigator.onLine) startRealtimeCloudStream(); }, 900);
+    };
+  } catch { updateNetBadge(false, 'تعذر فتح البث اللحظي'); }
+}
+
+function stopRealtimeCloudStream() {
+  if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+  if (cloudStream) { try { cloudStream.close(); } catch {} cloudStream = null; }
+}
+
+async function cloudGet(path = '') {
+  const res = await fetch(`${getCloudUrl()}/${path}.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+async function cloudPut(path, payload) {
+  const res = await fetch(`${getCloudUrl()}/${path}.json`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return await res.json();
+}
+async function cloudDelete(path) {
+  const res = await fetch(`${getCloudUrl()}/${path}.json`, { method: 'DELETE' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+}
+
+async function syncFromCloud(silent = false) {
+  if (!navigator.onLine) { updateNetBadge(false, 'لا يوجد اتصال بالإنترنت'); if (!silent) setCloudStatus('أنت غير متصل بالإنترنت.', 'bad'); return false; }
+  if (!isCloudConfigured()) { updateNetBadge(false, 'السحابة غير مربوطة'); if (!silent) setCloudStatus('أدخل رابط Firebase.', 'bad'); return false; }
+  try {
+    if (!silent) setCloudStatus('جاري المزامنة مع السحابة...');
+    const remote = await cloudGet('atomers_data');
+    if (remote && typeof remote === 'object') applyRemoteSnapshot(remote);
+    else { state = normalizeState(state); lastRenderedSignature = JSON.stringify(state); await cloudPut('atomers_data', state); if (!$('app').hidden) render(); }
+    updateNetBadge(true, 'متصل لحظيًا ●');
+    if (!silent) setCloudStatus('تمت المزامنة مع السحابة بنجاح.', 'good');
+    return true;
+  } catch (err) {
+    updateNetBadge(false, 'خطأ في اتصال السحابة');
+    if (!silent) setCloudStatus('تعذر الاتصال بالسحابة: ' + err.message, 'bad');
+    return false;
+  }
+}
+
+async function pushAllToCloud() {
+  if (!isCloudConfigured()) return setCloudStatus('أدخل رابط السحابة أولاً.', 'bad');
+  try {
+    setCloudStatus('جاري رفع البيانات إلى السحابة...');
+    state = normalizeState(state);
+    lastRenderedSignature = JSON.stringify(state);
+    await cloudPut('atomers_data', state);
+    setCloudStatus('تم رفع جميع البيانات إلى السحابة بنجاح.', 'good');
+    updateNetBadge(true, 'متصل لحظيًا ●');
+  } catch (err) { setCloudStatus('فشل الرفع: ' + err.message, 'bad'); }
+}
+
+function studentsArray() { return Object.values(state.students || {}).filter(Boolean); }
+function attendanceArray() { return Object.values(state.attendance || {}).filter(Boolean); }
+function schoolAttendanceArray() { return Object.values(state.schoolAttendance || {}).filter(Boolean); }
+function formatDateStr(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function day() { return formatDateStr(new Date()); }
+function stamp() { return new Date().toISOString(); }
+function timeNow() { return new Date().toTimeString().slice(0, 5); }
+function getCairoDayOfWeek() { return new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone })).getDay(); }
+function isThuFriOrSatCairo() { const w = getCairoDayOfWeek(); return w === 4 || w === 5 || w === 6; }
+function getCairoTimeHHMM() {
+  const n = new Date(new Date().toLocaleString('en-US', { timeZone: ULTRAMSG_DEFAULTS.timeZone }));
+  return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+}
+function isFriOrSat() { const w = new Date().getDay(); return w === 5 || w === 6; }
+function isTuesday() { return new Date().getDay() === 2; }
+function mealName(k) {
+  if (k === 'escape_audit') return 'رصد الهروب المباشر';
+  if (k === 'school_queue') return state.schoolTime?.name || 'الطابور المدرسي';
+  return state.times?.[k]?.name || k;
+}
+function getEffectiveSchedule(k) {
+  if (k === 'escape_audit') return { name: 'رصد الهروب المباشر', start: 'الآن', end: 'حتى انتهاء الرصد' };
+  if (k === 'school_queue') return { name: state.schoolTime?.name || 'الطابور المدرسي', start: state.schoolTime?.start || '07:30', end: state.schoolTime?.end || '08:30' };
+  const base = state.times?.[k] || { name: k, start: '06:30', end: '07:30' };
+  if (isFriOrSat()) {
+    if (k === 'breakfast') return { name: base.name || 'الفطار', start: '09:00', end: '10:00' };
+    if (k === 'lunch') return { name: base.name || 'الغداء', start: '14:00', end: '15:00' };
+  }
+  return { name: base.name || k, start: base.start, end: base.end };
+}
+function isStudentAtHome(s) { return Boolean(s?.atHome); }
+function isStudentMarkedTraveler(s) { return Boolean(s?.travelScheduledFromThursday) || (s?.dormStatus === 'away_home' && !s?.atHome); }
+function isTravelerBlockedFromMeal(student, mealKey) {
+  if (!isStudentMarkedTraveler(student)) return false;
+  const dow = new Date().getDay();
+  if (dow === 6 && mealKey === 'dinner') return false;
+  if ([0, 1, 2, 3].includes(dow)) return false;
+  if (dow === 4) {
+    if (mealKey === 'breakfast') return false;
+    return timeNow() >= (getEffectiveSchedule('lunch')?.start || '15:00') || mealKey === 'lunch' || mealKey === 'dinner';
+  }
+  if (dow === 5) return true;
+  if (dow === 6) return mealKey === 'breakfast' || mealKey === 'lunch';
+  return false;
+}
+function isStudentCurrentlyAwayForQueue(s) { return isStudentAtHome(s); }
+
+function currentOpenSlotKey() {
+  if (isEscapeAuditActive) return 'escape_audit';
+  const keys = Object.keys(state.times || {});
+  if (state.forcedOpenSchool) return 'school_queue';
+  if (state.forcedOpenMeal && keys.includes(state.forcedOpenMeal)) return state.forcedOpenMeal;
+  const now = timeNow();
+  const sSched = getEffectiveSchedule('school_queue');
+  if (sSched.start && sSched.end && now >= sSched.start && now <= sSched.end) return 'school_queue';
+  for (const k of keys) {
+    const t = getEffectiveSchedule(k);
+    if (t.start && t.end && now >= t.start && now <= t.end) return k;
+  }
+  return null;
+}
+function isOpen(k) { return currentOpenSlotKey() === k; }
+function isSchoolQueueTimePassed() {
+  if (state.forcedOpenSchool) return false;
+  const sSched = getEffectiveSchedule('school_queue');
+  return Boolean(sSched?.end && timeNow() > sSched.end);
+}
+function isManuallyMarkedRunawayToday(studentId) { return Boolean(state.manualRunaways?.[`${day()}_${String(studentId)}`]); }
+function getStudentQueueStatus(student, presentSet) {
+  const sid = String(student.id);
+  if (presentSet.has(sid)) return 'present_queue';
+  if (isStudentCurrentlyAwayForQueue(student)) return 'at_home';
+  if (isManuallyMarkedRunawayToday(sid) || isSchoolQueueTimePassed()) return 'runaway_dorm';
+  return 'pending_queue';
+}
+function todayRows() { return attendanceArray().filter(x => x.day === day()); }
+function mealPresentIds(k, rows = todayRows()) { return k ? new Set(rows.filter(x => x.meal === k).map(x => String(x.studentId))) : new Set(); }
+function mealPresentStudents(k, rows = todayRows()) { const set = mealPresentIds(k, rows); return studentsArray().filter(s => set.has(String(s.id))); }
+function mealAbsentStudents(k, rows = todayRows()) { const set = mealPresentIds(k, rows); return studentsArray().filter(s => !set.has(String(s.id))); }
+function mealTodayCount(k, rows = todayRows()) { return mealPresentIds(k, rows).size; }
+function setNotice(msg, type = '') { const e = $('scanResult'); e.textContent = msg; e.className = 'notice ' + type; }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+function buildMealReportMessage(mealKey, targetDay = day(), customLabel = '') {
+  const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
+  const sendPresentMode = isThuFriOrSatCairo();
+  const mTitle = customLabel || (sendPresentMode ? `كشف حضور ${mealName(mealKey)}` : `كشف غياب ${mealName(mealKey)}`);
+  const sched = getEffectiveSchedule(mealKey);
+  const list = sendPresentMode ? mealPresentStudents(mealKey, rowsForDay) : mealAbsentStudents(mealKey, rowsForDay);
+
+  let msg = `⚛️ ATOMERS — El Dabaa Nuclear School
+📋 ${mTitle}
+📅 التاريخ: ${targetDay} (${sched.start} – ${sched.end})
+${sendPresentMode ? '✅ إجمالي الحضور' : '❌ عدد الغائبين'}: ${list.length}
+
+`;
+  if (!list.length) msg += sendPresentMode ? 'لا يوجد حضور مسجل في هذه الوجبة حتى الآن.' : '✅ لا يوجد غائبون، جميع الطلاب سجلوا حضورهم.';
+  else {
+    msg += (sendPresentMode ? 'أسماء الحاضرين:\n' : 'أسماء الغائبين:\n') + list.map((s, i) => `${i + 1}. ${s.name} — (ID: ${s.id})`).join('\n');
+  }
+  return msg.trim();
+}
+
+function buildAllMealsCountsMessage(targetDay = day()) {
+  const rowsForDay = attendanceArray().filter(x => x.day === targetDay);
+  const totalStudents = studentsArray().length;
+  const mealKeys = ['breakfast', 'lunch', 'dinner'];
+  const sendPresentMode = isThuFriOrSatCairo();
+  let total = 0;
+  const lines = mealKeys.map(k => {
+    const p = mealTodayCount(k, rowsForDay);
+    const val = sendPresentMode ? p : Math.max(0, totalStudents - p);
+    total += val;
+    return `• ${mealName(k)}: ${val}`;
+  }).join('\n');
+
+  return `⚛️ ATOMERS — El Dabaa Nuclear School
+📊 ${sendPresentMode ? 'إجمالي عدد الحضور في كل الوجبات' : 'إجمالي عدد الغياب في كل الوجبات'}
+📅 التاريخ: ${targetDay}
+${sendPresentMode ? '✅ إجمالي الحضور' : '❌ إجمالي الغياب'}: ${total}
+
+${lines}`.trim();
+}
+
+function getManualWhatsappPhone() { return String(state.whatsapp?.phone || '').replace(/[^\d]/g, '') || ULTRAMSG_DEFAULTS.to; }
+function getUltraMsgInstanceId() { return String(state.whatsapp?.phoneNumberId || '').trim() || ULTRAMSG_DEFAULTS.instanceId; }
+function getUltraMsgToken() { return String(state.whatsapp?.apiToken || '').trim() || ULTRAMSG_DEFAULTS.token; }
+function getTelegramBotToken() { return String(state.telegram?.botToken || '').trim(); }
+function getTelegramChatId() { return String(state.telegram?.chatId || '').trim(); }
+
+async function sendUltraMsgDirect(messageText, targetPhone = getManualWhatsappPhone()) {
+  const instanceId = getUltraMsgInstanceId(), token = getUltraMsgToken(), to = String(targetPhone || '').replace(/[^\d]/g, '');
+  if (!instanceId || !token || !to || !messageText) return { ok: false, error: 'بيانات UltraMsg ناقصة' };
+  try {
+    const res = await fetch(`https://api.ultramsg.com/${encodeURIComponent(instanceId)}/messages/chat`, {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ token, to, body: messageText })
+    });
+    return { ok: res.ok, status: res.status, error: res.ok ? '' : await res.text() };
+  } catch (err) { return { ok: false, error: err.message }; }
+}
+
+async function sendTelegramDirect(messageText) {
+  const botToken = getTelegramBotToken(), chatId = getTelegramChatId();
+  if (!botToken || !chatId || !messageText) return { ok: false, skipped: true, error: 'أدخل Bot Token و Chat ID أولاً' };
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(botToken)}/sendMessage`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text: messageText })
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok && data.ok !== false, error: data.description || (res.ok ? '' : `HTTP ${res.status}`) };
+  } catch (err) { return { ok: false, error: err.message }; }
+}
+
+async function dispatchToConfiguredBots(messageText, isAuto = false) {
+  const shouldWa = (!isAuto || state.whatsapp?.autoSendOnEnd !== false) && Boolean(getManualWhatsappPhone());
+  const shouldTg = (!isAuto || state.telegram?.autoSendOnEnd !== false) && Boolean(getTelegramBotToken() && getTelegramChatId());
+  const [waRes, tgRes] = await Promise.all([
+    shouldWa ? sendUltraMsgDirect(messageText, getManualWhatsappPhone()) : Promise.resolve({ ok: false, skipped: true }),
+    shouldTg ? sendTelegramDirect(messageText) : Promise.resolve({ ok: false, skipped: true })
+  ]);
+  return { waRes, tgRes };
+}
+
+async function triggerMealReportBots(mealKey, isAuto = false, customLabel = '') {
+  if (!state.times?.[mealKey]) return;
+  const resolvedLabel = customLabel || (isThuFriOrSatCairo() ? `كشف حضور ${mealName(mealKey)}` : `كشف غياب ${mealName(mealKey)}`);
+  const messageText = buildMealReportMessage(mealKey, day(), resolvedLabel);
+  const { waRes, tgRes } = await dispatchToConfiguredBots(messageText, isAuto);
+
+  if (waRes.ok || tgRes.ok) {
+    const targets = [];
+    if (waRes.ok) targets.push(`واتساب (${getManualWhatsappPhone()})`);
+    if (tgRes.ok) targets.push(`تليجرام`);
+    setWaStatus(`✓ تم إرسال (${resolvedLabel}) عبر ${targets.join(' و ')}.`, 'good');
+  } else if (!isAuto) {
+    setWaStatus(`تعذر الإرسال: ${tgRes.error || waRes.error || 'تحقق من إعدادات البوت'}.`, 'bad');
+  }
+}
+
+async function triggerAllMealsCountsBot(isAuto = false) {
+  const messageText = buildAllMealsCountsMessage(day());
+  const { waRes, tgRes } = await dispatchToConfiguredBots(messageText, isAuto);
+  if (waRes.ok || tgRes.ok) {
+    const targets = [];
+    if (waRes.ok) targets.push(`واتساب (${getManualWhatsappPhone()})`);
+    if (tgRes.ok) targets.push(`تليجرام`);
+    setWaStatus(`✓ تم إرسال التقرير الإجمالي عبر ${targets.join(' و ')}.`, 'good');
+  } else if (!isAuto) {
+    setWaStatus(`تعذر الإرسال: ${tgRes.error || waRes.error || 'تحقق من إعدادات البوت'}.`, 'bad');
+  }
+}
+
+async function checkMealEndForBots() {
+  const dinnerSched = getEffectiveSchedule('dinner');
+  if (!dinnerSched?.end) return;
+  const nowCairo = getCairoTimeHHMM();
+  const todayStr = day();
+  const slotKey = `${todayStr}_after_dinner`;
+  if (nowCairo <= dinnerSched.end) return;
+  if (state.telegramSentLog?.[slotKey]) return;
+
+  state.telegramSentLog[slotKey] = { sentAt: stamp() };
+  if (isCloudConfigured()) {
+    await cloudPut(`atomers_data/telegramSentLog/${encodeURIComponent(slotKey)}`, state.telegramSentLog[slotKey]).catch(() => {});
+  }
+  await triggerAllMealsCountsBot(true);
+}
+
+$('testTelegramNow').onclick = async () => {
+  setWaStatus('جاري اختبار إرسال رسالة إلى تليجرام...');
+  const res = await sendTelegramDirect(`⚛️ ATOMERS — اختبار اتصال بوت تليجرام\n📅 التاريخ: ${day()}\n✅ البوت متصل ويعمل بنجاح.`);
+  if (res.ok) setWaStatus('✓ تم إرسال رسالة الاختبار إلى تليجرام بنجاح.', 'good');
+  else setWaStatus(`✕ فشل إرسال تليجرام: ${res.error}`, 'bad');
+};
+
+function toggleMealCounterDetail(mealKey) { activeCounterMealKey = (activeCounterMealKey === mealKey) ? null : mealKey; renderCounterDetailPanel(); }
+function renderCounterDetailPanel() {
+  document.querySelectorAll('.counter-card').forEach(el => el.classList.remove('active-card'));
+  const box = $('counterDetailBox');
+  if (!box) return;
+  if (!activeCounterMealKey) { box.hidden = true; return; }
+  const map = { breakfast: 'cardBreakfast', lunch: 'cardLunch', dinner: 'cardDinner' };
+  $(map[activeCounterMealKey])?.classList.add('active-card');
+  const all = studentsArray(), presentSet = mealPresentIds(activeCounterMealKey, todayRows());
+  const ate = all.filter(s => presentSet.has(String(s.id))), notAte = all.filter(s => !presentSet.has(String(s.id)));
+  $('counterDetailTitle').textContent = `تفاصيل وجبة (${mealName(activeCounterMealKey)}) — أكل: ${ate.length} من ${all.length}`;
+  $('counterDetailList').innerHTML = `
+    <div class="two-cols-split">
+      <div class="split-col ate-col"><div class="split-col-header"><span>✓ الذين أكلوا</span><span>${ate.length} / ${all.length}</span></div><div>${ate.length ? ate.map((s, i) => `<div class="detail-list-item"><span><b>${i + 1}. ${esc(s.name)}</b></span><span class="detail-id-badge">ID: ${esc(s.id)}</span></div>`).join('') : '<p class="muted">لا يوجد تسجيلات.</p>'}</div></div>
+      <div class="split-col not-ate-col"><div class="split-col-header"><span>✕ الذين لم يأكلوا</span><span>${notAte.length} / ${all.length}</span></div><div>${notAte.length ? notAte.map((s, i) => `<div class="detail-list-item"><span><b>${i + 1}. ${esc(s.name)}</b></span><span class="detail-id-badge">ID: ${esc(s.id)}</span></div>`).join('') : '<p class="muted">الجميع أكلوا ✓</p>'}</div></div>
+    </div>`;
+  box.hidden = false;
+}
+$('closeCounterDetail').onclick = () => { activeCounterMealKey = null; renderCounterDetailPanel(); };
+
+function getAllowedTabsForRole() {
+  if (role === 'designer') return [{ id: 'students', label: 'الطلاب' }, { id: 'settings', label: 'الإعدادات والسحابة' }];
+  if (role === 'school') return [{ id: 'comprehensive', label: 'المدرسة' }, { id: 'dorm', label: 'السكن' }, { id: 'travel', label: 'صفحة السفر' }, { id: 'scan', label: 'مسح QR' }];
+  return [{ id: 'dashboard', label: 'المطعم' }, { id: 'scan', label: 'مسح QR' }];
+}
+function closeNavDropdown() { $('navDropdownMenu').hidden = true; $('navMenuToggleBtn').setAttribute('aria-expanded', 'false'); }
+function buildNavigation(defaultTab) {
+  const allowed = getAllowedTabsForRole(), menu = $('navDropdownMenu');
+  menu.innerHTML = allowed.map(t => `<button type="button" class="nav-dropdown-item" data-tab="${t.id}">${t.label}</button>`).join('');
+  menu.querySelectorAll('.nav-dropdown-item').forEach(b => b.onclick = () => { closeNavDropdown(); switchTab(b.dataset.tab); });
+  switchTab(defaultTab || allowed[0].id);
+}
+$('navMenuToggleBtn').onclick = e => {
+  e.stopPropagation();
+  const next = $('navDropdownMenu').hidden;
+  $('navDropdownMenu').hidden = !next;
+  $('navMenuToggleBtn').setAttribute('aria-expanded', String(next));
+};
+document.addEventListener('click', e => { if (!$('menuDropdownWrap')?.contains(e.target)) closeNavDropdown(); });
+
+function switchTab(tab) {
+  const allowed = getAllowedTabsForRole();
+  if (!allowed.some(t => t.id === tab)) return;
+  if (tab !== 'scan' && isEscapeAuditActive) { isEscapeAuditActive = false; escapeAuditScannedIds.clear(); }
+  document.querySelectorAll('.page').forEach(x => x.hidden = x.id !== tab);
+  document.querySelectorAll('#navDropdownMenu .nav-dropdown-item').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+  const activeObj = allowed.find(t => t.id === tab);
+  if ($('currentNavLabel') && activeObj) $('currentNavLabel').textContent = activeObj.label;
+  if (tab !== 'scan') stopCamera();
+  render();
+}
+
+$('logoutBtn').onclick = () => {
+  stopCamera(); stopRealtimeCloudStream(); closeNavDropdown();
+  if (scheduleWatchTimer) clearInterval(scheduleWatchTimer);
+  if (instantPollTimer) clearInterval(instantPollTimer);
+  role = null; activeCounterMealKey = null; selectedClassId = null; isTravelersListOpen = false; isDormListOpen = false;
+  isEscapeAuditActive = false; escapeAuditScannedIds.clear();
+  showPortalHome();
+};
+
+$('loginBtn').onclick = async () => {
+  const entered = $('pin').value.trim();
+  if (!entered) return alert('أدخل الباسورد');
+  $('loginBtn').disabled = true; $('loginBtn').textContent = '...';
+  if (isCloudConfigured() && navigator.onLine) await syncFromCloud(true);
+  else {
+    state.pin = localStorage.getItem(PIN_CACHE_KEY) || state.pin || '7890';
+    state.designerPin = localStorage.getItem(DESIGNER_PIN_CACHE_KEY) || state.designerPin || '1011';
+    state.schoolPin = localStorage.getItem(SCHOOL_PIN_CACHE_KEY) || state.schoolPin || '5555';
+  }
+  $('loginBtn').disabled = false; $('loginBtn').textContent = 'ENTER';
+
+  let startTab = 'dashboard';
+  if (selectedPortalTarget === 'school') {
+    if (entered === state.schoolPin || entered === '5555') { role = 'school'; startTab = 'comprehensive'; }
+    else return alert('الباسورد غير صحيح — هذا القسم مخصص لبوابة المدرسة فقط');
+  } else if (selectedPortalTarget === 'admin') {
+    if (entered === state.pin || entered === '7890') { role = 'admin'; startTab = 'dashboard'; }
+    else return alert('الباسورد غير صحيح — هذا القسم مخصص لبوابة المطعم فقط');
+  } else if (selectedPortalTarget === 'designer') {
+    if (entered === state.designerPin || entered === '1011') { role = 'designer'; startTab = 'students'; }
+    else return alert('الباسورد غير صحيح — هذا القسم مخصص لبوابة الإدارة فقط');
+  } else return showPortalHome();
+
+  $('login').hidden = true; $('portalHome').hidden = true; $('inquiriesSection').hidden = true; $('app').hidden = false;
+  $('reportDate').value = day();
+  lastOpenSlotSnapshot = currentOpenSlotKey();
+  render();
+  buildNavigation(startTab);
+  startRealtimeCloudStream();
+
+  if (instantPollTimer) clearInterval(instantPollTimer);
+  instantPollTimer = setInterval(() => { if (navigator.onLine && isCloudConfigured() && document.visibilityState === 'visible') syncFromCloud(true); }, 4000);
+
+  if (scheduleWatchTimer) clearInterval(scheduleWatchTimer);
+  scheduleWatchTimer = setInterval(() => {
+    const nowSlot = currentOpenSlotKey();
+    if (nowSlot !== lastOpenSlotSnapshot) { lastOpenSlotSnapshot = nowSlot; render(); }
+    checkMealEndForBots();
+  }, 2500);
+};
+
+$('refreshCloud').onclick = async () => { await syncFromCloud(false); startRealtimeCloudStream(); };
+
+function schoolPresentIdsForToday() {
+  const t = day();
+  return new Set(Object.values(state.schoolAttendance || {}).filter(x => x && x.day === t).map(x => String(x.studentId)));
+}
+function getClassStudents(gradeId, classId) {
+  return studentsArray().filter(s => String(s.grade || '1') === String(gradeId) && String(s.classNum || '1') === String(classId));
+}
+function getSchoolScopeStats(filterFn, presentSet) {
+  const list = studentsArray().filter(filterFn);
+  let present = 0, absent = 0, home = 0, runaway = 0;
+  for (const s of list) {
+    const qst = getStudentQueueStatus(s, presentSet);
+    if (qst === 'present_queue') present++;
+    else { absent++; if (qst === 'at_home') home++; if (qst === 'runaway_dorm') runaway++; }
+  }
+  return { rawTotal: list.length, total: Math.max(0, list.length - home), present, absent, home, runaway };
+}
+
+async function toggleSchoolAttendanceSlot(studentId) {
+  const sid = String(studentId), schoolKey = `${day()}_${sid}`;
+  if (state.schoolAttendance[schoolKey]) {
+    delete state.schoolAttendance[schoolKey];
+    lastRenderedSignature = JSON.stringify(state); render();
+    if (isCloudConfigured()) await cloudDelete(`atomers_data/schoolAttendance/${encodeURIComponent(schoolKey)}`).catch(() => {});
+  } else {
+    const entry = { day: day(), studentId: sid, at: stamp() };
+    state.schoolAttendance[schoolKey] = entry;
+    delete state.manualRunaways?.[schoolKey];
+    if (state.students[sid]) {
+      state.students[sid].dormStatus = 'in_dorm'; state.students[sid].atHome = false;
+      state.students[sid].travelScheduledFromThursday = false; state.students[sid].returnedAt = stamp();
+    }
+    lastRenderedSignature = JSON.stringify(state); render();
+    if (isCloudConfigured()) {
+      await Promise.all([
+        cloudPut(`atomers_data/schoolAttendance/${encodeURIComponent(schoolKey)}`, entry),
+        cloudDelete(`atomers_data/manualRunaways/${encodeURIComponent(schoolKey)}`),
+        state.students[sid] ? cloudPut(`atomers_data/students/${encodeURIComponent(sid)}`, state.students[sid]) : Promise.resolve()
+      ]).catch(() => {});
+    }
+  }
+}
+
+async function markStudentAtHomeFromRunaway(studentId) {
+  const sid = String(studentId), st = state.students?.[sid]; if (!st) return;
+  const schoolKey = `${day()}_${sid}`;
+  delete state.manualRunaways?.[schoolKey];
+  st.dormStatus = 'away_home'; st.atHome = true; st.travelScheduledFromThursday = false;
+  lastRenderedSignature = JSON.stringify(state); render();
+  setSchoolActionStatus(`🏠 تم تحويل الطالب (${st.name}) إلى (في المنزل).`, 'good');
+  setDormActionStatus(`🏠 تم تحويل الطالب (${st.name}) إلى (في المنزل).`, 'good');
+  if (isCloudConfigured()) {
+    await Promise.all([cloudPut(`atomers_data/students/${encodeURIComponent(sid)}`, st), cloudDelete(`atomers_data/manualRunaways/${encodeURIComponent(schoolKey)}`)]).catch(() => {});
+  }
+}
+
+async function toggleStudentDormStatus(studentId) {
+  const sid = String(studentId), st = state.students?.[sid]; if (!st) return;
+  const isCurrentlyTraveler = isStudentMarkedTraveler(st);
+  if (isCurrentlyTraveler) { st.dormStatus = st.atHome ? 'away_home' : 'in_dorm'; st.travelScheduledFromThursday = false; st.returnedAt = stamp(); }
+  else { st.dormStatus = 'away_home'; st.atHome = false; st.travelScheduledFromThursday = true; }
+  lastRenderedSignature = JSON.stringify(state); render();
+  if (isCloudConfigured()) await cloudPut(`atomers_data/students/${encodeURIComponent(sid)}`, st).catch(() => {});
+}
+
+async function toggleManualSchoolQueue() {
+  state.forcedOpenSchool = !state.forcedOpenSchool;
+  if (state.forcedOpenSchool) state.forcedOpenMeal = null;
+  lastRenderedSignature = JSON.stringify(state); render();
+  if (isCloudConfigured()) await Promise.all([cloudPut('atomers_data/forcedOpenSchool', state.forcedOpenSchool), cloudPut('atomers_data/forcedOpenMeal', state.forcedOpenMeal)]).catch(() => {});
+}
+$('schoolManualQueueBtn').onclick = toggleManualSchoolQueue;
+
+function startEscapeAuditMode() {
+  isEscapeAuditActive = true; escapeAuditScannedIds = new Set();
+  switchTab('scan');
+  setNotice('🚨 وضع رصد الهروب نشط: امسح QR كل طالب حاضر الآن، ثم اضغط "انتهاء الرصد".', 'good');
+  startCamera();
+}
+
+async function finishEscapeAuditMode() {
+  if (!isEscapeAuditActive) return;
+  const todayStr = day(), newRunaways = [];
+  for (const s of studentsArray()) {
+    const sid = String(s.id);
+    if (isStudentCurrentlyAwayForQueue(s)) continue;
+    const rKey = `${todayStr}_${sid}`;
+    if (!escapeAuditScannedIds.has(sid)) {
+      state.manualRunaways[rKey] = { day: todayStr, studentId: sid, at: stamp() };
+      delete state.schoolAttendance?.[rKey];
+      newRunaways.push(s);
+    } else {
+      delete state.manualRunaways?.[rKey];
+      if (!state.schoolAttendance?.[rKey]) state.schoolAttendance[rKey] = { day: todayStr, studentId: sid, at: stamp() };
+    }
+  }
+  isEscapeAuditActive = false; escapeAuditScannedIds.clear(); stopCamera();
+  lastRenderedSignature = JSON.stringify(state);
+  switchTab('comprehensive');
+  if (newRunaways.length > 0) { setSchoolActionStatus(`🚨 تم رصد (${newRunaways.length}) هارب.`, 'bad'); showCenterFeedback(false, `تم رصد ${newRunaways.length} هارب`); }
+  else { setSchoolActionStatus('✓ لا يوجد هروب.', 'good'); showCenterFeedback(true, 'لا يوجد هروب ✓'); }
+  if (isCloudConfigured()) await Promise.all([cloudPut('atomers_data/manualRunaways', state.manualRunaways), cloudPut('atomers_data/schoolAttendance', state.schoolAttendance)]).catch(() => {});
+}
+$('schoolEscapeAuditBtn').onclick = startEscapeAuditMode;
+$('finishEscapeAuditBtn').onclick = finishEscapeAuditMode;
+
+function getSchoolReportBuckets() {
+  const presentSet = schoolPresentIdsForToday(), present = [], runaway = [], home = [], pending = [];
+  studentsArray().forEach(s => {
+    const q = getStudentQueueStatus(s, presentSet);
+    if (q === 'present_queue') present.push(s);
+    else if (q === 'runaway_dorm') runaway.push(s);
+    else if (q === 'at_home') home.push(s);
+    else pending.push(s);
+  });
+  return { present, runaway, home, pending };
+}
+
+function exportSchoolQueueExcelFile() {
+  const { present, runaway, home, pending } = getSchoolReportBuckets();
+  const wb = XLSX.utils.book_new();
+  const summaryRows = [
+    ['تقرير الطابور المدرسي — ATOMERS', day()],
+    ['إجمالي الطلاب المقيدين', studentsArray().length],
+    ['عدد الطلاب الحاضرين', present.length],
+    ['عدد الطلاب الغائبين (في المنزل)', home.length],
+    ['عدد الهاربين في السكن المدرسي', runaway.length]
+  ];
+  if (pending.length) summaryRows.push(['لم يسجلوا بعد', pending.length]);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryRows), 'الملخص');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['م', 'رقم الطالب', 'اسم الطالب', 'الفرقة', 'الفصل / القسم', 'الحالة'], ...home.map((s, i) => [i + 1, s.id, s.name, getGradeLabel(s.grade || '1'), getSubDivisionLabel(s.grade || '1', s.classNum || '1'), 'في المنزل'])]), 'الغائبين في المنزل');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['م', 'رقم الطالب', 'اسم الطالب', 'الفرقة', 'الفصل / القسم', 'الحالة'], ...runaway.map((s, i) => [i + 1, s.id, s.name, getGradeLabel(s.grade || '1'), getSubDivisionLabel(s.grade || '1', s.classNum || '1'), 'هروب في السكن المدرسي'])]), 'الهاربين بالسكن');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['م', 'رقم الطالب', 'اسم الطالب', 'الفرقة', 'الفصل / القسم'], ...present.map((s, i) => [i + 1, s.id, s.name, getGradeLabel(s.grade || '1'), getSubDivisionLabel(s.grade || '1', s.classNum || '1')])]), 'الحاضرين');
+  XLSX.writeFile(wb, `atomers_school_queue_${day()}.xlsx`);
+}
+$('schoolExportExcelBtn').onclick = () => { exportSchoolQueueExcelFile(); setSchoolActionStatus('✓ تم تصدير ملف Excel بنجاح.', 'good'); };
+
+function buildSchoolReportMessage() {
+  const { present, runaway, home, pending } = getSchoolReportBuckets();
+  const travelers = studentsArray().filter(s => isStudentMarkedTraveler(s));
+  const sc = getEffectiveSchedule('school_queue');
+  const fmt = arr => arr.length ? arr.map((s, i) => `${i + 1}. ${s.name} — (ID: ${s.id}) — ${getGradeLabel(s.grade || '1')} / ${getSubDivisionLabel(s.grade || '1', s.classNum || '1')}`).join('\n') : 'لا يوجد';
+  let msg = `⚛️ ATOMERS — El Dabaa Nuclear School
+🏫 كشف الطابور المدرسي اليومي
+📅 التاريخ: ${day()} (${sc.start} – ${sc.end})
+━━━━━━━━━━━━━━━━━━━━
+✅ عدد الطلاب الحاضرين: ${present.length}
+━━━━━━━━━━━━━━━━━━━━
+🏠 عدد الطلاب الغائبين (في المنزل): ${home.length}
+${fmt(home)}
+━━━━━━━━━━━━━━━━━━━━
+✈ عدد المسافرين: ${travelers.length}
+${fmt(travelers)}
+━━━━━━━━━━━━━━━━━━━━
+🚨 عدد الهاربين في السكن المدرسي: ${runaway.length}
+${fmt(runaway)}`;
+  if (pending.length) msg += `\n━━━━━━━━━━━━━━━━━━━━\n⏳ لم يسجلوا بعد: ${pending.length}\n${fmt(pending)}`;
+  return msg.trim();
+}
+
+function renderRunawayAlertBanner(presentSet) {
+  const banner = $('runawayAlertSection'), chipsBox = $('runawayListChips'), totalBadge = $('runawayTotalBadge');
+  if (!banner || !chipsBox || !totalBadge) return;
+  const runaways = studentsArray().filter(s => getStudentQueueStatus(s, presentSet) === 'runaway_dorm');
+  if (!runaways.length) { banner.hidden = true; return; }
+  banner.hidden = false;
+  totalBadge.textContent = `${runaways.length} هارب في السكن`;
+  chipsBox.innerHTML = runaways.map((s, idx) => `
+    <div class="runaway-chip">
+      <span><b>${idx + 1}. ${esc(s.name)}</b></span>
+      <span class="detail-id-badge">ID: ${esc(s.id)}</span>
+      <span class="muted">${esc(getGradeLabel(s.grade || '1'))} — ${esc(getSubDivisionLabel(s.grade || '1', s.classNum || '1'))}</span>
+      <button type="button" class="secondary mini-action-btn" data-quick-school="${esc(s.id)}">تحضير الآن</button>
+      <button type="button" class="home-transfer-btn mini-action-btn" data-move-home="${esc(s.id)}">🏠 تحويل للمنزل</button>
+    </div>`).join('');
+  chipsBox.querySelectorAll('[data-quick-school]').forEach(b => b.onclick = () => toggleSchoolAttendanceSlot(b.dataset.quickSchool));
+  chipsBox.querySelectorAll('[data-move-home]').forEach(b => b.onclick = () => markStudentAtHomeFromRunaway(b.dataset.moveHome));
+}
+
+function renderComprehensive() {
+  const sidebar = $('gradesSidebar'), pane = $('gradeDetailPane'), summaryBadges = $('compSummaryBadges');
+  if (!sidebar || !pane || !summaryBadges) return;
+  const presentSet = schoolPresentIdsForToday();
+  renderRunawayAlertBanner(presentSet);
+  const allStats = getSchoolScopeStats(() => true, presentSet), sSched = getEffectiveSchedule('school_queue');
+  const manualBtn = $('schoolManualQueueBtn');
+  if (manualBtn) { manualBtn.textContent = state.forcedOpenSchool ? 'إغلاق / العودة للجدول' : 'فتح الطابور فقط'; manualBtn.classList.toggle('is-open', Boolean(state.forcedOpenSchool)); }
+  $('schoolWindowStatus').textContent = `موعد الطابور: (${sSched.start} – ${sSched.end})`;
+  const travelersTotalCount = studentsArray().filter(s => isStudentMarkedTraveler(s)).length;
+  summaryBadges.innerHTML = `
+    <span class="mini-badge present">حاضر الطابور: ${allStats.present} / ${allStats.total}</span>
+    <span class="mini-badge">العدد الإجمالي: ${allStats.total}</span>
+    <span class="mini-badge home">🏠 في المنزل: ${allStats.home}</span>
+    <span class="mini-badge" style="border-color:var(--gold);color:var(--gold-soft)">✈ المسافرون: ${travelersTotalCount}</span>
+    ${allStats.runaway > 0 ? `<span class="mini-badge runaway">🚨 هروب في السكن: ${allStats.runaway}</span>` : ''}
+  `;
+  sidebar.innerHTML = GRADES_META.map(grade => {
+    const isActive = selectedGradeId === grade.id, gStats = getSchoolScopeStats(s => String(s.grade || '1') === grade.id, presentSet);
+    return `<button type="button" class="grade-nav-btn ${isActive ? 'active' : ''}" data-select-grade="${esc(grade.id)}"><strong style="font-size:16px;color:${isActive ? 'var(--gold)' : '#fff'}">${esc(grade.label)}</strong><div class="grade-badges"><span class="mini-badge present">حاضر: ${gStats.present} / ${gStats.total}</span><span class="mini-badge absent">غائب: ${gStats.absent}</span>${gStats.runaway > 0 ? `<span class="mini-badge runaway">هروب: ${gStats.runaway}</span>` : ''}</div></button>`;
+  }).join('');
+  sidebar.querySelectorAll('[data-select-grade]').forEach(b => b.onclick = () => { selectedGradeId = b.dataset.selectGrade; selectedClassId = null; renderComprehensive(); });
+
+  const activeGradeObj = GRADES_META.find(g => g.id === selectedGradeId) || GRADES_META[0];
+  const classesHtml = CLASSES_PER_GRADE.map(clsNum => {
+    const isClsActive = selectedClassId === clsNum, subLabel = getSubDivisionLabel(activeGradeObj.id, clsNum);
+    const cStats = getSchoolScopeStats(s => String(s.grade || '1') === activeGradeObj.id && String(s.classNum || '1') === clsNum, presentSet);
+    const pct = cStats.total > 0 ? Math.min(100, Math.round((cStats.present / cStats.total) * 100)) : 0;
+    return `<button type="button" class="class-btn ${isClsActive ? 'active' : ''}" data-select-class="${esc(clsNum)}"><strong style="font-size:15px;color:${isClsActive ? 'var(--gold)' : '#fff'}">${esc(subLabel)} ${isClsActive ? '▲' : '▼'}</strong><div class="class-ratio-big">${cStats.present} <span>/ ${cStats.total}</span></div><small>حاضر: ${cStats.present} • غائب: ${cStats.absent}</small><div class="progress-track" style="margin-top:4px"><div class="progress-fill" style="width:${pct}%"></div></div></button>`;
+  }).join('');
+
+  if (!selectedClassId) {
+    pane.innerHTML = `<div class="classes-row">${classesHtml}</div><div class="notice">اضغط على أي فصل لعرض قائمة الطلاب.</div>`;
+    pane.querySelectorAll('[data-select-class]').forEach(b => b.onclick = () => { selectedClassId = selectedClassId === b.dataset.selectClass ? null : b.dataset.selectClass; renderComprehensive(); });
+    return;
+  }
+
+  const classStudents = getClassStudents(activeGradeObj.id, selectedClassId);
+  const presentStudents = classStudents.filter(st => presentSet.has(String(st.id)));
+  const absentStudents = classStudents.filter(st => !presentSet.has(String(st.id)));
+  const cStatsSelected = getSchoolScopeStats(s => String(s.grade || '1') === activeGradeObj.id && String(s.classNum || '1') === selectedClassId, presentSet);
+
+  pane.innerHTML = `
+    <div class="classes-row">${classesHtml}</div>
+    <div class="class-toolbar">
+      <div><strong style="font-size:18px;color:var(--gold)">${esc(activeGradeObj.label)} — ${esc(getSubDivisionLabel(activeGradeObj.id, selectedClassId))}</strong></div>
+      <div class="class-big-counter"><span class="num">${presentStudents.length}</span><span class="tot">من ${cStatsSelected.total}</span></div>
+    </div>
+    <div class="two-cols-split">
+      <div class="split-col ate-col"><div class="split-col-header"><span>✓ الحضور</span><span>${presentStudents.length} / ${cStatsSelected.total}</span></div><div>${presentStudents.map((st, i) => `<div class="detail-list-item"><div><b class="student-name-present">${i + 1}. ${esc(st.name)}</b><div class="muted">ID: ${esc(st.id)}</div></div><button type="button" class="secondary mini-action-btn" data-quick-school="${esc(st.id)}">إلغاء</button></div>`).join('') || '<p class="muted">لا يوجد حضور.</p>'}</div></div>
+      <div class="split-col not-ate-col"><div class="split-col-header"><span>✕ الغياب</span><span>${absentStudents.length}</span></div><div>${absentStudents.map((st, i) => {
+        const qst = getStudentQueueStatus(st, presentSet);
+        const cls = qst === 'runaway_dorm' ? 'student-name-runaway' : 'student-name-absent';
+        return `<div class="detail-list-item"><div><b class="${cls}">${i + 1}. ${esc(st.name)}</b><div class="muted">ID: ${esc(st.id)}</div></div><div style="display:flex;gap:5px"><button type="button" class="secondary mini-action-btn" data-quick-school="${esc(st.id)}">تحضير</button>${qst === 'runaway_dorm' ? `<button type="button" class="home-transfer-btn mini-action-btn" data-move-home="${esc(st.id)}">🏠 للمنزل</button>` : ''}</div></div>`;
+      }).join('') || '<p class="muted">لا يوجد غياب ✓</p>'}</div></div>
+    </div>`;
+  pane.querySelectorAll('[data-select-class]').forEach(b => b.onclick = () => { selectedClassId = selectedClassId === b.dataset.selectClass ? null : b.dataset.selectClass; renderComprehensive(); });
+  pane.querySelectorAll('[data-quick-school]').forEach(b => b.onclick = () => toggleSchoolAttendanceSlot(b.dataset.quickSchool));
+  pane.querySelectorAll('[data-move-home]').forEach(b => b.onclick = () => markStudentAtHomeFromRunaway(b.dataset.moveHome));
+}
+
+function renderDormPage() {
+  const all = studentsArray(), presentSet = schoolPresentIdsForToday(), rowsToday = todayRows();
+  const bSet = mealPresentIds('breakfast', rowsToday), lSet = mealPresentIds('lunch', rowsToday), dSet = mealPresentIds('dinner', rowsToday);
+  const atHomeCount = all.filter(s => isStudentAtHome(s)).length;
+  const runawayCount = all.filter(s => getStudentQueueStatus(s, presentSet) === 'runaway_dorm').length;
+  const currentDormCount = Math.max(0, all.length - atHomeCount);
+  $('dormRectCountNum').textContent = `${currentDormCount}/${all.length}`;
+  $('dormCounterHint').textContent = isDormListOpen ? 'اضغط لإغلاق قائمة طلاب السكن ▲' : 'اضغط هنا لعرض أسماء جميع طلاب السكن ▼';
+  $('dormRectCounter').classList.toggle('open', isDormListOpen);
+  $('dormDropdownPanel').hidden = !isDormListOpen;
+  if (isDormListOpen) {
+    const q = ($('dormListSearchInput')?.value || '').trim().toLowerCase();
+    const list = q ? all.filter(s => (s.name + ' ' + s.id).toLowerCase().includes(q)) : all;
+    $('dormDropdownTitle').textContent = `إجمالي طلاب السكن (${currentDormCount}/${all.length}) • هروب: ${runawayCount}`;
+    $('dormDropdownList').innerHTML = list.map((s, idx) => {
+      const sid = String(s.id), isScanned = presentSet.has(sid), isRunaway = getStudentQueueStatus(s, presentSet) === 'runaway_dorm';
+      return `<div class="detail-list-item"><div style="flex:1"><b class="${isRunaway ? 'student-name-runaway' : isScanned ? 'student-name-present' : ''}">${idx + 1}. ${esc(s.name)}</b> <span class="detail-id-badge">ID: ${esc(sid)}</span><div class="meal-pills-row"><span class="meal-tag ${bSet.has(sid) ? 'ate' : 'not-ate'}">الفطار</span><span class="meal-tag ${lSet.has(sid) ? 'ate' : 'not-ate'}">الغداء</span><span class="meal-tag ${dSet.has(sid) ? 'ate' : 'not-ate'}">العشاء</span></div></div><button type="button" class="secondary mini-action-btn" data-dorm-scan="${esc(sid)}">${isScanned ? 'إلغاء' : 'تحضير'}</button></div>`;
+    }).join('') || '<p class="muted">لا توجد نتائج.</p>';
+    $('dormDropdownList').querySelectorAll('[data-dorm-scan]').forEach(b => b.onclick = () => toggleSchoolAttendanceSlot(b.dataset.dormScan));
+  }
+}
+$('dormRectCounter').onclick = () => { isDormListOpen = !isDormListOpen; renderDormPage(); };
+$('dormListSearchInput').oninput = renderDormPage;
+
+function renderTravelPage() {
+  const all = studentsArray(), travelers = all.filter(s => isStudentMarkedTraveler(s));
+  $('travelRectCountNum').textContent = travelers.length;
+  $('travelRectOutOf').textContent = `من ${all.length} طالب`;
+  $('travelRectCounter').classList.toggle('open', isTravelersListOpen);
+  $('travelersDropdownPanel').hidden = !isTravelersListOpen;
+  if (isTravelersListOpen) {
+    $('travelersDropdownTitle').textContent = `قائمة الطلاب المسافرين (${travelers.length})`;
+    $('travelersDropdownList').innerHTML = travelers.map((s, i) => `<div class="detail-list-item"><div><b style="color:#ff9f1c">${i + 1}. ${esc(s.name)}</b> <span class="muted">(${esc(s.id)})</span></div><button type="button" class="secondary mini-action-btn" data-travel-toggle="${esc(s.id)}">تحويل لمقيم</button></div>`).join('') || '<p class="muted">لا يوجد مسافرون.</p>';
+    $('travelersDropdownList').querySelectorAll('[data-travel-toggle]').forEach(b => b.onclick = () => toggleStudentDormStatus(b.dataset.travelToggle));
+  }
+  const q = ($('travelSearchInput').value || '').trim().toLowerCase();
+  const list = q ? all.filter(s => (s.name + ' ' + s.id).toLowerCase().includes(q)) : all.slice(0, 15);
+  $('travelSearchResults').innerHTML = list.map(s => {
+    const away = isStudentMarkedTraveler(s);
+    return `<div class="student"><div><b>${esc(s.name)}</b><small>ID: ${esc(s.id)}</small></div><button type="button" class="secondary" data-travel-switch="${esc(s.id)}">${away ? 'تحويل لمقيم ✓' : 'تحويل لمسافر ✈'}</button></div>`;
+  }).join('');
+  $('travelSearchResults').querySelectorAll('[data-travel-switch]').forEach(b => b.onclick = () => toggleStudentDormStatus(b.dataset.travelSwitch));
+}
+$('travelRectCounter').onclick = () => { isTravelersListOpen = !isTravelersListOpen; renderTravelPage(); };
+$('travelSearchInput').oninput = renderTravelPage;
+
+function syncClassDropdownOptions(gradeSelectId, classSelectId) {
+  const gSel = $(gradeSelectId), cSel = $(classSelectId);
+  if (!gSel || !cSel) return;
+  const gVal = gSel.value || '1', prev = cSel.value || '1';
+  cSel.innerHTML = CLASSES_PER_GRADE.map(c => `<option value="${c}">${esc(getSubDivisionLabel(gVal, c))}</option>`).join('');
+  cSel.value = CLASSES_PER_GRADE.includes(prev) ? prev : '1';
+}
+$('newGrade').onchange = () => syncClassDropdownOptions('newGrade', 'newClass');
+$('bulkGrade').onchange = () => syncClassDropdownOptions('bulkGrade', 'bulkClass');
+
+function render() {
+  $('today').textContent = isFriOrSat() ? `التاريخ: ${day()} (الجمعة / السبت)` : `التاريخ: ${day()}`;
+  const rows = todayRows(), totalStudents = studentsArray().length, mealKeys = Object.keys(state.times || {});
+  lastOpenSlotSnapshot = currentOpenSlotKey();
+
+  [
+    { key: 'breakfast', cardId: 'cardBreakfast', countId: 'breakfastPresentCount', outOfId: 'breakfastOutOf', subId: 'breakfastSubText', barId: 'breakfastBar' },
+    { key: 'lunch', cardId: 'cardLunch', countId: 'lunchPresentCount', outOfId: 'lunchOutOf', subId: 'lunchSubText', barId: 'lunchBar' },
+    { key: 'dinner', cardId: 'cardDinner', countId: 'dinnerPresentCount', outOfId: 'dinnerOutOf', subId: 'dinnerSubText', barId: 'dinnerBar' }
+  ].forEach(item => {
+    const cnt = mealTodayCount(item.key, rows);
+    const pct = totalStudents > 0 ? Math.min(100, Math.round((cnt / totalStudents) * 100)) : 0;
+    $(item.countId).textContent = cnt; $(item.outOfId).textContent = `/ ${totalStudents}`;
+    $(item.subId).textContent = `${pct}% • اضغط لعرض من أكل ومن لم يأكل`;
+    $(item.barId).style.width = `${pct}%`;
+    $(item.cardId).onclick = () => toggleMealCounterDetail(item.key);
+  });
+  renderCounterDetailPanel();
+
+  $('mealCards').innerHTML = mealKeys.map(k => {
+    const t = getEffectiveSchedule(k), mCount = mealTodayCount(k, rows), opened = isOpen(k), isForced = state.forcedOpenMeal === k;
+    return `<div class="meal"><strong>${esc(mealName(k))}</strong><small>${esc(t.start)} – ${esc(t.end)}</small><small style="color:${opened ? '#8ef5b5' : '#ff9aa2'};font-weight:bold">${opened ? '● مفتوحة الآن' : '○ مغلقة الآن'}</small><div class="meal-count">حضور الوجبة: ${mCount} / ${totalStudents}</div><button data-toggle="${esc(k)}">${isForced ? 'إغلاق / العودة للجدول' : 'فتح هذه الوجبة فقط'}</button></div>`;
+  }).join('');
+
+  document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.toggle;
+    state.forcedOpenMeal = (state.forcedOpenMeal === k) ? null : k;
+    if (state.forcedOpenMeal) state.forcedOpenSchool = false;
+    lastRenderedSignature = JSON.stringify(state); render();
+    if (isCloudConfigured()) await Promise.all([cloudPut('atomers_data/forcedOpenMeal', state.forcedOpenMeal), cloudPut('atomers_data/forcedOpenSchool', state.forcedOpenSchool)]).catch(() => {});
+  });
+
+  $('recent').innerHTML = rows.sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))).slice(0, 8).map(r => {
+    const s = state.students?.[String(r.studentId)];
+    return `<div class="student"><div>${esc(s?.name || 'طالب (' + r.studentId + ')')}<small>${esc(mealName(r.meal))} • ${esc(r.at ? new Date(r.at).toLocaleTimeString('ar-EG') : '')}</small></div><span style="color:#8ef5b5;font-weight:bold">✓</span></div>`;
+  }).join('') || '<p>لا توجد تسجيلات اليوم.</p>';
+
+  if (!$('comprehensive').hidden) renderComprehensive();
+  if (!$('dorm').hidden) renderDormPage();
+  if (!$('travel').hidden) renderTravelPage();
+  if (!$('students').hidden) renderStudents();
+  if (!$('settings').hidden) renderSettings();
+  if (!$('scan').hidden) renderMealSelect();
+  if (!$('dashboard').hidden) renderReports();
+}
+
+function renderStudents() {
+  syncClassDropdownOptions('newGrade', 'newClass'); syncClassDropdownOptions('bulkGrade', 'bulkClass');
+  $('studentList').innerHTML = studentsArray().map(s => `
+    <div class="student"><div><b>${esc(s.name)}</b><small>رقم الطالب: ${esc(s.id)} • ${esc(getGradeLabel(s.grade || '1'))} — ${esc(getSubDivisionLabel(s.grade || '1', s.classNum || '1'))}</small></div>
+    <div style="display:flex;gap:6px"><button data-qr="${esc(s.id)}" class="secondary">QR</button><button data-del="${esc(s.id)}" class="secondary">حذف</button></div></div>`).join('') || '<p>لا يوجد طلاب.</p>';
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (role !== 'designer' || !confirm('حذف الطالب؟')) return;
+    delete state.students[b.dataset.del]; lastRenderedSignature = JSON.stringify(state); render();
+    if (isCloudConfigured()) await cloudDelete(`atomers_data/students/${encodeURIComponent(b.dataset.del)}`).catch(() => {});
+  });
+  document.querySelectorAll('[data-qr]').forEach(b => b.onclick = () => showQR(b.dataset.qr));
+}
+
+function showQR(id) {
+  const s = state.students?.[String(id)]; if (!s) return;
+  const w = window.open('', '_blank', 'width=360,height=500');
+  if (!w) return alert('اسمح بفتح النوافذ المنبثقة');
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>QR ${esc(id)}</title></head><body style="font-family:Arial;text-align:center;padding:25px"><h2>${esc(s.name)}</h2><p>${esc(getQrCardSubtitle(s))}</p><div id="q" style="display:inline-block;margin:15px auto"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>new QRCode(document.getElementById('q'),{text:'ATOMERS:'+${JSON.stringify(String(id))},width:230,height:230});<\/script></body></html>`);
+  w.document.close();
+}
+
+$('printAllCards').onclick = () => {
+  const list = studentsArray(); if (!list.length) return alert('لا يوجد طلاب');
+  const w = window.open('', '_blank'); if (!w) return alert('اسمح بالنوافذ المنبثقة');
+  const cards = list.map((s, i) => `<div style="border:2px solid #040c1f;border-radius:12px;padding:15px;text-align:center"><div style="font-weight:bold">${esc(s.name)}</div><div id="qr_${i}" style="display:inline-block;margin-top:8px"></div></div>`).join('');
+  const scripts = list.map((s, i) => `new QRCode(document.getElementById('qr_${i}'),{text:'ATOMERS:'+${JSON.stringify(String(s.id))},width:130,height:130});`).join('\n');
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"></head><body><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px">${cards}</div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>${scripts};setTimeout(()=>window.print(),600);<\/script></body></html>`);
+  w.document.close();
+};
+
+$('addStudent').onclick = async () => {
+  const name = $('newName').value.trim(), id = $('newCode').value.trim();
+  if (!name || !id) return alert('أدخل الاسم ورقم الطالب');
+  if (state.students[id]) return alert('رقم الطالب موجود بالفعل');
+  const student = { id, name, grade: $('newGrade')?.value || '1', classNum: $('newClass')?.value || '1', dormStatus: 'in_dorm', atHome: false, travelScheduledFromThursday: false, returnedAt: null };
+  state.students[id] = student; $('newName').value = ''; $('newCode').value = '';
+  lastRenderedSignature = JSON.stringify(state); render();
+  if (isCloudConfigured()) await cloudPut(`atomers_data/students/${encodeURIComponent(id)}`, student).catch(() => {});
+};
+
+$('bulkAddBtn').onclick = async () => {
+  const raw = ($('bulkStudentsText').value || '').trim(), grade = $('bulkGrade')?.value || '1', classNum = $('bulkClass')?.value || '1';
+  if (!raw) return alert('اكتب أسماء الطلاب أولاً');
+  let added = 0, updated = 0, seed = Date.now() % 100000;
+  for (const line of raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
+    const m = line.match(/^([^\s\-–—:,|]+)\s*[\-–—:,|]\s*(.+)$/);
+    let id = m ? m[1].trim() : '', name = m ? m[2].trim() : line;
+    if (!id) { do { seed++; id = `${grade}${classNum}${String(seed).slice(-4)}`; } while (state.students[id]); }
+    if (!state.students[id]) { added++; state.students[id] = { id, name, grade, classNum, dormStatus: 'in_dorm', atHome: false, travelScheduledFromThursday: false, returnedAt: null }; }
+    else { updated++; state.students[id].name = name; state.students[id].grade = grade; state.students[id].classNum = classNum; }
+  }
+  $('bulkStudentsText').value = ''; lastRenderedSignature = JSON.stringify(state); render();
+  if (isCloudConfigured()) await cloudPut('atomers_data/students', state.students).catch(() => {});
+  setImportStatus(`تمت إضافة ${added} وتحديث ${updated}.`, 'good');
+};
+
+$('importFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    let added = 0, updated = 0;
+    rows.forEach((row, i) => {
+      if (!Array.isArray(row) || row.length < 2) return;
+      const id = String(row[0] ?? '').trim(), name = String(row[1] ?? '').trim();
+      if (!id || !name || (i === 0 && ['student_id', 'id', 'الكود', 'رقم الطالب'].includes(id.toLowerCase()))) return;
+      const grade = ['1','2','3','4','5'].includes(String(row[2] ?? '').trim()) ? String(row[2]).trim() : '1';
+      const classNum = ['1','2','3'].includes(String(row[3] ?? '').trim()) ? String(row[3]).trim() : '1';
+      if (!state.students[id]) { added++; state.students[id] = { id, name, grade, classNum, dormStatus: 'in_dorm', atHome: false, travelScheduledFromThursday: false, returnedAt: null }; }
+      else { updated++; state.students[id].name = name; state.students[id].grade = grade; state.students[id].classNum = classNum; }
+    });
+    lastRenderedSignature = JSON.stringify(state); render();
+    if (isCloudConfigured()) await cloudPut('atomers_data/students', state.students);
+    setImportStatus(`تمت إضافة ${added} وتحديث ${updated}.`, 'good');
+  } catch (err) { setImportStatus('خطأ: ' + err.message, 'bad'); }
+  e.target.value = '';
+};
+
+function csv(x) { return '"' + String(x ?? '').replace(/"/g, '""') + '"'; }
+function download(name, content, type = 'text/csv;charset=utf-8') {
+  const a = document.createElement('a'), u = URL.createObjectURL(new Blob(['\uFEFF' + content], { type }));
+  a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
+}
+
+$('exportStudents').onclick = () => {
+  const ws = XLSX.utils.aoa_to_sheet([['student_id', 'name', 'grade', 'class'], ...studentsArray().map(s => [s.id, s.name, s.grade || '1', s.classNum || '1'])]);
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Students');
+  XLSX.writeFile(wb, `atomers_students_${day()}.xlsx`);
+};
+$('exportAttendance').onclick = () => download('atomers_meals.csv', 'date,student_id,name,meal,time\n' + attendanceArray().map(a => `${a.day},${csv(a.studentId)},${csv(state.students?.[a.studentId]?.name || '')},${csv(mealName(a.meal))},${a.at}`).join('\n'));
+$('exportSchoolAttendance').onclick = () => download('atomers_school.csv', 'date,student_id,name,time\n' + schoolAttendanceArray().map(a => `${a.day},${csv(a.studentId)},${csv(state.students?.[a.studentId]?.name || '')},${a.at}`).join('\n'));
+
+function renderReports() {
+  const dVal = $('reportDate').value || day(), dRows = attendanceArray().filter(x => x.day === dVal);
+  const b = dRows.filter(x => x.meal === 'breakfast').length, l = dRows.filter(x => x.meal === 'lunch').length, d = dRows.filter(x => x.meal === 'dinner').length;
+  $('dailyReport').innerHTML = `<div class="notice">تقرير <b>${esc(dVal)}</b>: إجمالي <b>${dRows.length}</b> (فطار: ${b} | غداء: ${l} | عشاء: ${d})</div>`;
+  $('monthlyReport').innerHTML = ''; $('monthChart').innerHTML = '';
+}
+$('reportDate').onchange = renderReports;
+$('exportReport').onclick = () => {
+  const dVal = $('reportDate').value || day(), rows = attendanceArray().filter(x => x.day === dVal);
+  download(`report_${dVal}.csv`, 'date,student_id,name,meal,time\n' + rows.map(a => `${a.day},${csv(a.studentId)},${csv(state.students?.[a.studentId]?.name || '')},${csv(mealName(a.meal))},${a.at}`).join('\n'));
+};
+
+function renderSettings() {
+  const st = state.schoolTime || defaults.schoolTime;
+  $('mealSettings').innerHTML = `
+    <div class="meal" style="border-color:rgba(34,211,238,.55)">
+      <strong>🏫 ${esc(st.name)}</strong>
+      <label>من</label><input type="time" id="school_queueStart" value="${esc(st.start)}">
+      <label>إلى</label><input type="time" id="school_queueEnd" value="${esc(st.end)}">
+      <button id="saveSchoolTimeBtn">حفظ موعد الطابور</button>
+    </div>` + Object.keys(state.times || {}).map(k => {
+      const t = state.times[k];
+      return `<div class="meal"><strong>${esc(mealName(k))}</strong><label>من</label><input type="time" id="${esc(k)}Start" value="${esc(t.start)}"><label>إلى</label><input type="time" id="${esc(k)}End" value="${esc(t.end)}"><button data-time="${esc(k)}">حفظ الموعد</button></div>`;
+    }).join('');
+
+  document.querySelectorAll('[data-time]').forEach(b => b.onclick = async () => {
+    const k = b.dataset.time, a = $(k + 'Start').value, z = $(k + 'End').value;
+    if (!a || !z || a >= z) return alert('راجع الوقت');
+    state.times[k] = { name: mealName(k), start: a, end: z };
+    lastRenderedSignature = JSON.stringify(state); render();
+    if (isCloudConfigured()) await cloudPut(`atomers_data/times/${encodeURIComponent(k)}`, state.times[k]).catch(() => {});
+    alert('تم الحفظ');
+  });
+  $('saveSchoolTimeBtn').onclick = async () => {
+    const a = $('school_queueStart').value, z = $('school_queueEnd').value;
+    if (!a || !z || a >= z) return alert('راجع الوقت');
+    state.schoolTime = { name: 'الطابور المدرسي', start: a, end: z };
+    lastRenderedSignature = JSON.stringify(state); render();
+    if (isCloudConfigured()) await cloudPut('atomers_data/schoolTime', state.schoolTime).catch(() => {});
+    alert('تم الحفظ');
+  };
+
+  if ($('waPhoneInput') && document.activeElement !== $('waPhoneInput')) $('waPhoneInput').value = getManualWhatsappPhone();
+  if ($('waApiTokenInput') && document.activeElement !== $('waApiTokenInput')) $('waApiTokenInput').value = getUltraMsgToken();
+  if ($('waPhoneIdInput') && document.activeElement !== $('waPhoneIdInput')) $('waPhoneIdInput').value = getUltraMsgInstanceId();
+  if ($('waAutoSendToggle') && document.activeElement !== $('waAutoSendToggle')) $('waAutoSendToggle').checked = state.whatsapp?.autoSendOnEnd !== false;
+  if ($('tgBotTokenInput') && document.activeElement !== $('tgBotTokenInput')) $('tgBotTokenInput').value = getTelegramBotToken();
+  if ($('tgChatIdInput') && document.activeElement !== $('tgChatIdInput')) $('tgChatIdInput').value = getTelegramChatId();
+  if ($('tgAutoSendToggle') && document.activeElement !== $('tgAutoSendToggle')) $('tgAutoSendToggle').checked = state.telegram?.autoSendOnEnd !== false;
+  if ($('cloudUrl') && document.activeElement !== $('cloudUrl')) $('cloudUrl').value = getCloudUrl();
+}
+
+$('saveBotSettings').onclick = async () => {
+  state.whatsapp = {
+    phone: ($('waPhoneInput').value || '').replace(/[^\d]/g, '') || ULTRAMSG_DEFAULTS.to,
+    apiToken: ($('waApiTokenInput').value || '').trim() || ULTRAMSG_DEFAULTS.token,
+    phoneNumberId: ($('waPhoneIdInput').value || '').trim() || ULTRAMSG_DEFAULTS.instanceId,
+    autoSendOnEnd: $('waAutoSendToggle').checked
+  };
+  state.telegram = {
+    botToken: ($('tgBotTokenInput').value || '').trim(),
+    chatId: ($('tgChatIdInput').value || '').trim(),
+    autoSendOnEnd: $('tgAutoSendToggle').checked
+  };
+  lastRenderedSignature = JSON.stringify(state);
+  if (isCloudConfigured()) {
+    await Promise.all([cloudPut('atomers_data/whatsapp', state.whatsapp), cloudPut('atomers_data/telegram', state.telegram)]).catch(() => {});
+  }
+  setWaStatus('✓ تم حفظ إعدادات واتساب وتليجرام في السحابة بنجاح.', 'good');
+};
+
+$('testBotNow').onclick = () => triggerMealReportBots('breakfast', false);
+$('sendWaLunchNow').onclick = () => triggerMealReportBots('lunch', false);
+$('sendWaDinnerNow').onclick = () => triggerMealReportBots('dinner', false);
+$('sendCountsAllMealsNow').onclick = () => triggerAllMealsCountsBot(false);
+$('sendSchoolWhatsappNow').onclick = async () => {
+  const res = await sendUltraMsgDirect(buildSchoolReportMessage(), getManualWhatsappPhone());
+  setWaStatus(res.ok ? '✓ تم إرسال كشف المدرسة واتساب.' : `✕ فشل: ${res.error}`, res.ok ? 'good' : 'bad');
+};
+
+$('saveCloudUrl').onclick = async () => {
+  const url = $('cloudUrl').value.trim().replace(/\/+$/, '');
+  if (!url.startsWith('https://')) return alert('يجب أن يبدأ الرابط بـ https://');
+  localStorage.setItem(STORAGE_KEY, url);
+  await syncFromCloud(false); startRealtimeCloudStream();
+};
+$('pullFromCloud').onclick = () => syncFromCloud(false);
+$('pushToCloud').onclick = pushAllToCloud;
+
+$('savePin').onclick = async () => { const p = $('newPin').value.trim(); if (p.length < 4) return alert('4 أرقام على الأقل'); state.pin = p; localStorage.setItem(PIN_CACHE_KEY, p); $('newPin').value = ''; if (isCloudConfigured()) await cloudPut('atomers_data/pin', p).catch(() => {}); alert('تم الحفظ'); };
+$('saveDesignerPin').onclick = async () => { const p = $('newDesignerPin').value.trim(); if (p.length < 4) return alert('4 أرقام على الأقل'); state.designerPin = p; localStorage.setItem(DESIGNER_PIN_CACHE_KEY, p); $('newDesignerPin').value = ''; if (isCloudConfigured()) await cloudPut('atomers_data/designerPin', p).catch(() => {}); alert('تم الحفظ'); };
+$('saveSchoolPin').onclick = async () => { const p = $('newSchoolPin').value.trim(); if (p.length < 4) return alert('4 أرقام على الأقل'); state.schoolPin = p; localStorage.setItem(SCHOOL_PIN_CACHE_KEY, p); $('newSchoolPin').value = ''; if (isCloudConfigured()) await cloudPut('atomers_data/schoolPin', p).catch(() => {}); alert('تم الحفظ'); };
+
+$('backup').onclick = () => download('atomers-backup-' + day() + '.json', JSON.stringify(state, null, 2), 'application/json');
+$('restore').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    state = normalizeState(JSON.parse(await f.text()));
+    lastRenderedSignature = JSON.stringify(state); render();
+    if (isCloudConfigured()) await pushAllToCloud();
+    alert('تمت الاستعادة');
+  } catch { alert('ملف غير صالح'); }
+  e.target.value = '';
+};
+
+function renderMealSelect() {
+  const sel = $('mealSelect'), openSlot = currentOpenSlotKey();
+  if (isEscapeAuditActive) {
+    $('escapeAuditControls').hidden = false; $('finishEscapeAuditBtn').disabled = false;
+    $('escapeScannedBadge').textContent = `تم رصد: ${escapeAuditScannedIds.size}`;
+    sel.innerHTML = `<option value="escape_audit">🚨 رصد الهروب المباشر</option>`; sel.value = 'escape_audit'; sel.disabled = true;
+    $('startCamera').disabled = false; $('manualSearch').disabled = false;
+    return;
+  }
+  $('escapeAuditControls').hidden = true; $('finishEscapeAuditBtn').disabled = true;
+  if (openSlot) {
+    const sched = getEffectiveSchedule(openSlot);
+    sel.innerHTML = `<option value="${esc(openSlot)}">${esc(mealName(openSlot))} (${esc(sched.start)} – ${esc(sched.end)})</option>`;
+    sel.value = openSlot; sel.disabled = true;
+    $('startCamera').disabled = false; $('manualSearch').disabled = false;
+    if (!stream) { $('cameraMsg').textContent = 'اضغط تشغيل الكاميرا لبدء المسح'; setNotice(`جاهز للمسح في (${mealName(openSlot)}).`, 'good'); }
+  } else {
+    sel.innerHTML = `<option value="">لا يوجد موعد مفتوح حاليًا</option>`; sel.value = ''; sel.disabled = true;
+    $('startCamera').disabled = true; $('manualSearch').disabled = true; $('manualResults').innerHTML = '';
+    stopCamera(); $('cameraMsg').textContent = 'لا يوجد موعد مفتوح حاليًا';
+    setNotice('التسجيل مغلق حاليًا.', 'bad');
+  }
+}
+
+async function record(id, expectedSlot) {
+  const openSlot = currentOpenSlotKey();
+  if (!openSlot || (expectedSlot && expectedSlot !== openSlot)) { setNotice('التسجيل مغلق حاليًا.', 'bad'); showCenterFeedback(false, 'التسجيل مغلق'); return; }
+  const cleanId = String(id).trim(), s = state.students?.[cleanId];
+  if (!s) { setNotice('كود غير مسجل.', 'bad'); showCenterFeedback(false, 'كود غير مسجل'); return; }
+
+  if (openSlot === 'escape_audit') {
+    escapeAuditScannedIds.add(cleanId);
+    $('escapeScannedBadge').textContent = `تم رصد: ${escapeAuditScannedIds.size}`;
+    setNotice(`✓ تم رصد: ${s.name} (الإجمالي: ${escapeAuditScannedIds.size})`, 'good');
+    showCenterFeedback(true, `مرصود: ${s.name}`);
+    return;
+  }
+
+  if (openSlot === 'school_queue') {
+    let chosenTraveler = false;
+    if (isTuesday()) {
+      const choice = await promptTuesdayTravelChoice(s);
+      chosenTraveler = choice === 'traveler';
+      s.dormStatus = chosenTraveler ? 'away_home' : 'in_dorm'; s.atHome = false; s.travelScheduledFromThursday = chosenTraveler;
+      if (!chosenTraveler) s.returnedAt = stamp();
+    } else {
+      s.dormStatus = 'in_dorm'; s.atHome = false; s.travelScheduledFromThursday = false; s.returnedAt = stamp();
+    }
+    const schoolKey = `${day()}_${cleanId}`;
+    const entry = state.schoolAttendance?.[schoolKey] || { day: day(), studentId: cleanId, at: stamp() };
+    state.schoolAttendance[schoolKey] = entry; delete state.manualRunaways?.[schoolKey];
+    lastRenderedSignature = JSON.stringify(state);
+    setNotice(`✓ تم تحضير ${s.name} في الطابور`, 'good');
+    showCenterFeedback(true, s.name);
+    render();
+    if (isCloudConfigured()) Promise.all([cloudPut(`atomers_data/schoolAttendance/${encodeURIComponent(schoolKey)}`, entry), cloudDelete(`atomers_data/manualRunaways/${encodeURIComponent(schoolKey)}`), cloudPut(`atomers_data/students/${encodeURIComponent(cleanId)}`, s)]).catch(() => {});
+    return;
+  }
+
+  if (isTravelerBlockedFromMeal(s, openSlot)) { setNotice(`${s.name} مسافر حاليًا.`, 'bad'); showCenterFeedback(false, 'مسافر'); return; }
+  const recordKey = `${day()}_${openSlot}_${cleanId}`;
+  if (state.attendance?.[recordKey]) { setNotice('مسجل مسبقًا.', 'bad'); showCenterFeedback(false, 'مسجل مسبقًا'); return; }
+  const entry = { day: day(), studentId: cleanId, meal: openSlot, at: stamp() };
+  state.attendance[recordKey] = entry;
+  lastRenderedSignature = JSON.stringify(state);
+  setNotice(`✓ تم تسجيل حضور ${s.name} في ${mealName(openSlot)}`, 'good');
+  showCenterFeedback(true, `تم تسجيل ${s.name}`);
+  render();
+  if (isCloudConfigured()) cloudPut(`atomers_data/attendance/${encodeURIComponent(recordKey)}`, entry).catch(() => {});
+}
+
+$('manualSearch').oninput = () => {
+  const slot = currentOpenSlotKey(), q = $('manualSearch').value.trim().toLowerCase();
+  if (!slot || !q) { $('manualResults').innerHTML = ''; return; }
+  $('manualResults').innerHTML = studentsArray().filter(s => (s.name + ' ' + s.id).toLowerCase().includes(q)).slice(0, 8)
+    .map(s => `<div class="student"><span>${esc(s.name)} <small>${esc(s.id)}</small></span><button data-manual="${esc(s.id)}">تسجيل</button></div>`).join('');
+  document.querySelectorAll('[data-manual]').forEach(b => b.onclick = () => record(b.dataset.manual, currentOpenSlotKey()));
+};
+
+async function startCamera() {
+  if (stream || !currentOpenSlotKey()) return;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    const video = $('video'); video.srcObject = stream; video.hidden = false; $('cameraMsg').hidden = true; await video.play();
+    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const nativeDetector = ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+    async function loop() {
+      if (!stream) return;
+      if (!currentOpenSlotKey()) { stopCamera(); renderMealSelect(); return; }
+      if (video.readyState === video.HAVE_ENOUGH_DATA && !scanBusy && $('tuesdayTravelModal').hidden) {
+        let raw = null;
+        try {
+          if (nativeDetector) { const codes = await nativeDetector.detect(video); if (codes.length) raw = codes[0].rawValue; }
+          else if (window.jsQR) {
+            canvas.width = Math.min(video.videoWidth || 640, 640); canvas.height = Math.min(video.videoHeight || 480, 480);
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const code = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height, { inversionAttempts: 'dontInvert' });
+            if (code) raw = code.data;
+          }
+        } catch {}
+        if (raw) {
+          scanBusy = true;
+          if (raw.startsWith('ATOMERS:')) await record(raw.slice(8), currentOpenSlotKey());
+          else { setNotice('رمز QR غير تابع لنظام Atomers.', 'bad'); showCenterFeedback(false, 'رمز غير صحيح'); }
+          setTimeout(() => { scanBusy = false; }, 1400);
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  } catch { setNotice('تعذر تشغيل الكاميرا.', 'bad'); }
+}
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  $('video').srcObject = null; $('video').hidden = true; $('cameraMsg').hidden = false;
+}
+$('startCamera').onclick = startCamera;
+$('stopCamera').onclick = stopCamera;
+
+window.addEventListener('online', () => { syncFromCloud(true); if (role) startRealtimeCloudStream(); });
+window.addEventListener('offline', () => { stopRealtimeCloudStream(); updateNetBadge(false, 'لا يوجد اتصال بالإنترنت'); });
+$('today').textContent = 'التاريخ: ' + day();
+$('video').hidden = true;
+</script>
+
+<script>
+(function () {
+  const canvas = document.getElementById('bg3d');
+  if (!canvas || !window.THREE) { if (canvas) canvas.remove(); return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' }); } catch (e) { canvas.remove(); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.z = 11;
+  const root = new THREE.Group(); scene.add(root);
+  const atom = new THREE.Group(); root.add(atom);
+  const nuc = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 16), new THREE.MeshBasicMaterial({ color: 0xf5b82e }));
+  atom.add(nuc);
+  const rings = [1.1, -0.7, 0.3].map((rx, idx) => {
+    const g = new THREE.Group(); g.rotation.set(rx, idx * 0.9, 0.4);
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.015, 6, 72), new THREE.MeshBasicMaterial({ color: 0x7aa8ff, transparent: true, opacity: .35 })));
+    atom.add(g); return g;
+  });
+  function layout() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    root.position.set(innerWidth > 1100 ? 4 : 0, 0, innerWidth > 1100 ? 0 : -2);
+    root.scale.setScalar(innerWidth > 700 ? 0.9 : 0.65);
+  }
+  layout(); addEventListener('resize', layout, { passive: true });
+  let last = performance.now();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    atom.rotation.y += 0.25 * dt; rings.forEach((r, i) => r.rotation.z += (1.2 + i * 0.3) * dt);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
